@@ -1,0 +1,116 @@
+# Calendario de Adviento para la Tefi — informe para continuar
+
+Este informe sirve para seguir el proyecto en otro chat de Claude (por ejemplo, un chat temporal).
+Pégalo completo al empezar y adjunta el archivo `index.html` del repositorio
+(y las fotos de `fotos/` si vas a cambiar alguna).
+
+## Qué es
+
+Una página web (un solo archivo `index.html`) con un calendario de adviento de 24 puertas para
+la Tefi (Stephanie). Cada puerta abre una carta con un mensaje, y algunas traen foto, vale o link.
+Lo firma "tu nanito".
+
+## Archivos
+
+```
+calendario-adviento/
+├── index.html      ← toda la página (HTML + CSS + JS, sin dependencias)
+├── fotos/
+│   └── dia1.jpg    ← foto de la carta del día 1
+└── INFORME.md      ← este informe
+```
+
+La página carga las fotos por ruta relativa (`fotos/dia1.jpg`), así que las fotos deben publicarse
+junto al `index.html`.
+
+## Diseño (ya aprobado, no cambiar sin que lo pida)
+
+- **Paleta roja:** fondo rojo vino, rojo carmesí, rojo vivo, rosado suave, dorado y crema.
+- **Letras:** Playfair Display (títulos en cursiva), Lora (texto de las cartas),
+  Dancing Script (letra manuscrita: "Para mi Tefi <3", saludo, despedida, firma), Figtree (interfaz).
+- **Encabezado:** "Para mi Tefi <3" · "24 días para Navidad" ·
+  "Cada puertita guarda un pedacito de todo lo que siento por ti".
+  Pie de página: "Te amo, hoy y todos los días".
+- **Fondo animado:** nieve y corazoncitos rosados cayendo.
+- **Grilla:** las puertas van dentro de una caja roja con costura dorada.
+  - 4 puertas grandes de 2×2: los días **1, 2, 3 y 24**. Tienen que ser exactamente 4 para que
+    la grilla cuadre sin huecos (6×6 en computador, 4×9 en tablet, 3×12 en celular).
+  - Días 1 y 2 = su **cumplemes**. Día 3 = su **primer beso**: la tapa tiene labios rojos
+    y por dentro labios dorados.
+  - Las puertas **no** deben decir "cumplemes" ni "primer beso" por fuera (lo pidió explícitamente).
+- **Puertas cerradas:** papeles de regalo (rayas rojas, crema con lunares, dorado con cinta,
+  rosado con cinta). En las de cinta el número va en un círculo crema por encima de la cinta.
+- **Puertas abiertas:** por dentro son rojas con borde dorado y un corazón dorado.
+- **Carta:** formato de carta normal con diseño romántico: papel crema con esquinas rosadas,
+  marco dorado doble, adornos ❦ y un sello de lacre rojo. Orden: fecha, foto polaroid (opcional),
+  título (opcional), saludo, párrafos, vale (opcional), despedida y la firma "— tu nanito".
+
+## Cómo se editan los contenidos
+
+Todo lo personal está en el bloque `✏️ EDITA AQUÍ` del `<script>` en `index.html`:
+
+```js
+const PARA  = "Para mi Tefi <3";
+const FIRMA = "— tu nanito";
+const ANIO  = 2026;
+const DIAS = [ /* un objeto por día, del 1 al 24 */ ];
+```
+
+Campos de cada día (todos opcionales menos `texto`):
+
+| Campo       | Qué es                                                              |
+|-------------|---------------------------------------------------------------------|
+| `titulo`    | Título centrado. En una carta "normal" se omite.                    |
+| `saludo`    | Primera línea en letra manuscrita, ej. "Hola, amorcito de mi vida:" |
+| `texto`     | Cuerpo de la carta. Los párrafos se separan con una línea en blanco.|
+| `despedida` | Cierre en letra manuscrita, ej. "Te amo, mi Tefifi"                 |
+| `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
+| `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
+| `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
+
+Otros ajustes en el script:
+
+- `BLOQUEAR_POR_FECHA` — hoy está en `false` para poder revisar todas las cartas.
+  **Antes de mandárselo hay que ponerlo en `true`**, así cada puerta se abre solo desde su día
+  (1 al 24 de diciembre de 2026, con la hora del teléfono de ella).
+  Con `true`, igual se puede revisar todo agregando `#preview` al final del link.
+- `grandes` — qué días son puertas grandes (deben ser 4).
+- `orden` — en qué orden aparecen las puertas en la grilla.
+- El navegador recuerda qué puertas ya se abrieron (localStorage, clave `adviento-abiertas`).
+
+## Estado de los 24 días
+
+| Día | Estado |
+|-----|--------|
+| 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
+| 2   | ⏳ Ejemplo provisorio ("Seguimos celebrando", con un vale por una cita de cumplemes). También es cumplemes. |
+| 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
+| 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
+
+La idea de las cartas: en cada una le dice **una razón por la que la ama** (así lo anuncia la carta del día 1).
+
+Cuando él mande un día nuevo:
+- Mantener sus palabras. Solo corregir tildes y errores de escritura, y separar en párrafos.
+- Si trae foto, guardarla como `fotos/diaN.jpg` y agregar el campo `foto`.
+
+## Pendientes
+
+1. Escribir los días 2 al 24.
+2. Antes de entregárselo: poner `BLOQUEAR_POR_FECHA = true`.
+3. Publicarlo en algún lugar donde ella no lo vea antes de tiempo (ver abajo) y mandarle el link.
+
+## Para que ella no lo vea antes de tiempo
+
+Ella usa la misma cuenta de Claude, así que en esa cuenta podría encontrar:
+- **Esta conversación** en el historial.
+- **El artifact publicado** (`https://claude.ai/artifact/Ubh8AEwCBDKvichzqbrv7p`) en la galería de artifacts.
+
+Pasos sugeridos:
+1. Confirmar que el código y las fotos quedaron en el repositorio privado de GitHub.
+2. Borrar el artifact y esta conversación del historial. El artifact se puede pedir que lo borre
+   Claude antes de cerrar la sesión.
+3. Seguir en un **chat temporal**, pegando este informe y adjuntando `index.html` y las fotos.
+4. Para entregárselo, publicarlo recién el 1 de diciembre (o la noche anterior). Puede ser como
+   artifact desde el chat temporal y compartir el link, o en un hosting estático como
+   Netlify Drop o GitHub Pages. Ojo: GitHub Pages necesita repositorio público o un plan pago,
+   y un repo público dejaría la foto y las cartas visibles para cualquiera.
