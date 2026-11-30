@@ -17,7 +17,7 @@ calendario-adviento/
 ├── index.html      ← toda la página (HTML + CSS + JS, sin dependencias)
 ├── fotos/
 │   ├── dia1.jpg    ← foto de la carta del día 1
-│   └── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (1–2 listas, 3–6 pendientes)
+│   └── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (1–3 listas, 4–6 pendientes)
 └── INFORME.md      ← este informe
 ```
 
@@ -86,7 +86,7 @@ Otros ajustes en el script:
 | Día | Estado |
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
-| 2   | 🟡 **Armado, falta lo de las fotos 3 a 6.** Fotos 1 y 2 listas (`dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento"). Título "¡Feliz cumplemes! (de nuevo)", texto corto provisorio, memorice de 6 fotos (`fotos/dia2-1.jpg` … `fotos/dia2-6.jpg`): al encontrar cada pareja la foto sale en grande con lo que pasó ese día. Al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". Falta: las 6 fotos con su pie y su historia, y que él confirme el texto de la carta. |
+| 2   | 🟡 **Armado, falta lo de las fotos 4 a 6.** Fotos 1 a 3 listas (`dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos", Parque Araucano). Título "¡Feliz cumplemes! (de nuevo)", texto corto provisorio, memorice de 6 fotos (`fotos/dia2-1.jpg` … `fotos/dia2-6.jpg`): al encontrar cada pareja la foto sale en grande con lo que pasó ese día. Al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". Falta: las 6 fotos con su pie y su historia, y que él confirme el texto de la carta. |
 | 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
 | 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 

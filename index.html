@@ -335,7 +335,7 @@ const ANIO  = 2026;
 
 // Un objeto por día. Campos: titulo, saludo, texto, despedida, foto, vale, link, juego (todos opcionales menos texto).
 // juego: { titulo, fichas: [...] } → un memorice; si el día tiene vale, aparece al ganar.
-//   fichas pueden ser emojis ("💋") o fotos ({ src, pie, texto }); con fotos, cada pareja muestra su recuerdo en grande.
+//   fichas pueden ser emojis ("💋") o fotos ({ src, pie, texto, pos }); pos (opcional) elige qué parte se ve al recortar, ej. "50% 75%"; con fotos, cada pareja muestra su recuerdo en grande.
 // Son ejemplos: cámbialos por recuerdos y chistes internos de ustedes.
 const DIAS = [
   /* 1 */ {
@@ -367,7 +367,8 @@ Hoy te toca jugar un poquito: da vuelta las cartitas y encuentra las parejas. Ca
           texto: "Esta es la primera foto que te saqué (sin tu consentimiento, jeje). No pude evitar sacártela: te veías tan hermosa que necesitaba tener guardada tu carita." },
         { src: "fotos/dia2-2.jpg", pie: "La primera con tu consentimiento",
           texto: "Bueno, esta es la segunda foto que te saqué (y la primera con tu consentimiento). Es tan bonito ver tu sonrisa. Ese día lo guardo en mi corazón, es uno de mis días favoritos :)" },
-        { src: "fotos/dia2-3.jpg", pie: "Foto 3", texto: "Escribe aquí qué pasó ese día." },
+        { src: "fotos/dia2-3.jpg", pie: "Nuestra primera foto juntos", pos: "50% 75%",
+          texto: "Esta es la primera foto que nos sacamos juntos, cuando fuimos al Parque Araucano. También fue un hermoso día, en el que estuvimos acostados en el pastito regaloneando." },
         { src: "fotos/dia2-4.jpg", pie: "Foto 4", texto: "Escribe aquí qué pasó ese día." },
         { src: "fotos/dia2-5.jpg", pie: "Foto 5", texto: "Escribe aquí qué pasó ese día." },
         { src: "fotos/dia2-6.jpg", pie: "Foto 6", texto: "Escribe aquí qué pasó ese día." },
@@ -513,6 +514,7 @@ function imagen(f) {
   // Foto con respaldo: si el archivo aún no existe, muestra un recuadro con el pie.
   const img = document.createElement("img");
   img.alt = f.pie || "Foto de nosotros"; img.draggable = false;
+  if (f.pos) img.style.objectPosition = f.pos;   // qué parte de la foto se ve si hay que recortarla
   img.onerror = () => { const d = document.createElement("div"); d.className = "sinfoto"; d.textContent = f.pie || "Foto"; img.replaceWith(d); };
   img.src = f.src;
   return img;
