@@ -86,7 +86,7 @@ Otros ajustes en el script:
 | Día | Estado |
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
-| 2   | 🟡 **Juego listo, falta el texto de la carta.** Título "¡Feliz cumplemes! (de nuevo)", saludo "Hola otra vez, mi amor:" y un texto corto provisorio (escrito por Claude, falta el de él). Memorice de 6 fotos, todas listas: `dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos" (Parque Araucano), `dia2-4.jpg` "Nuestro día en el museo", `dia2-5.jpg` "El día del curita", `dia2-6.jpg` "Cuando pedimos la hora" (unión civil). Cada pareja abre la foto en grande con su recuerdo; al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". |
+| 2   | ✅ **Listo.** Título "¡Feliz cumplemes otra vez!!!", saludo "Hola otra vez, mi amor:" y el texto de él (cumplemes el 1 y el 2, y la invitación al juego). Memorice de 6 fotos, todas listas: `dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos" (Parque Araucano), `dia2-4.jpg` "Nuestro día en el museo", `dia2-5.jpg` "El día del curita", `dia2-6.jpg` "Cuando pedimos la hora" (unión civil). Cada pareja abre la foto en grande con su recuerdo; al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". |
 | 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
 | 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
