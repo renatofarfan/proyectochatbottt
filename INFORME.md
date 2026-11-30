@@ -72,7 +72,8 @@ Campos de cada día (todos opcionales menos `texto`):
 
 Otros ajustes en el script:
 
-- `BLOQUEAR_POR_FECHA` — **ya está en `true`**: cada puerta se abre solo desde su día
+- `BLOQUEAR_POR_FECHA` — **ahora está en `false`** (él pidió quitar la restricción: todas las puertas se abren).
+  Con `true`, cada puerta se abre solo desde su día
   (1 al 24 de diciembre de 2026, a las 00:00 con la hora del teléfono de ella). Las puertas
   futuras se ven con candado y "en N días". Para revisar todo, agregar `#preview` al final del link.
   Plan: él escribe cada día la carta del día siguiente (el 2 hace la del 3, y así).
@@ -99,7 +100,7 @@ Cuando él mande un día nuevo:
 ## Pendientes
 
 1. Escribir los días 2 al 24.
-2. ~~Poner `BLOQUEAR_POR_FECHA = true`~~ ✅ hecho.
+2. Decidir si se vuelve a poner `BLOQUEAR_POR_FECHA = true` antes de entregárselo (hoy está en `false`).
 3. Publicarlo en algún lugar donde ella no lo vea antes de tiempo (ver abajo) y mandarle el link.
 
 ## Para que ella no lo vea antes de tiempo
