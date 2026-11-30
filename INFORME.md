@@ -74,7 +74,7 @@ Otros ajustes en el script:
 
 - `BLOQUEAR_POR_FECHA` — **ya está en `true`**: cada puerta se abre solo desde su día
   (1 al 24 de diciembre de 2026, a las 00:00 con la hora del teléfono de ella). Las puertas
-  futuras se ven con candado y "en N días". Para revisar todo, agregar `#preview` al final del link. Con `#reiniciar` se vuelven a cerrar todas las puertas y juegos en ese navegador.
+  futuras se ven con candado y "en N días". Para revisar todo, agregar `#preview` al final del link.
   Plan: él escribe cada día la carta del día siguiente (el 2 hace la del 3, y así).
 - `grandes` — qué días son puertas grandes (deben ser 4).
 - `orden` — en qué orden aparecen las puertas en la grilla.
