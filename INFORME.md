@@ -68,7 +68,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
 | `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
 | `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
-| `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto }`; con fotos, al encontrar cada pareja la foto sale en grande con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
+| `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto, pos }`; con fotos, al encontrar cada pareja la foto sale en grande y completa (sin recorte) con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
 
 Otros ajustes en el script:
 

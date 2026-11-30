@@ -242,7 +242,7 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
 .ficha .atras { background: radial-gradient(circle at 50% 40%, var(--rojo), var(--carmesi) 60%, #6a0c1a); box-shadow: inset 0 0 0 1.5px var(--oro), 0 3px 6px rgba(60,0,12,.3); }
 .ficha .atras svg { width: 42%; fill: var(--oro); }
 .ficha .frente { background: #fff; transform: rotateY(180deg); font-size: clamp(1.5rem, 7vw, 2rem); box-shadow: inset 0 0 0 1.5px var(--oro), 0 3px 6px rgba(60,0,12,.2); }
-.ficha .frente img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; padding: 4px; }
+.ficha .frente img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; padding: 4px; }
 .ficha .frente .sinfoto, .recuerdo .sinfoto { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; border-radius: 6px; background: linear-gradient(145deg, var(--rosa), #f8dcdf); color: var(--carmesi); font: italic 700 1rem var(--f-display); text-align: center; }
 .ficha.vuelta .atras { transform: rotateY(-180deg); }
 .ficha.vuelta .frente { transform: rotateY(0); }
@@ -255,9 +255,11 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
 }
 .recuerdo-caja { width: min(440px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 14px 4px 6px; animation: sale .5s cubic-bezier(.2,.9,.3,1.15); }
 .recuerdo-caja > * { flex: none; }
-.recuerdo .polaroid { width: min(360px, 88%); margin: 0; transform: rotate(-2deg); }
-.recuerdo .polaroid img, .recuerdo .polaroid .sinfoto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 56vh; object-fit: cover; border-radius: 0; font-size: 1.6rem; }
-.recuerdo .polaroid figcaption { font-size: 1.5rem; color: var(--carmesi); }
+.recuerdo .polaroid { width: auto; max-width: 88%; margin: 0; transform: rotate(-2deg); }
+/* La foto grande se ve completa: la polaroid toma la forma de cada foto */
+.recuerdo .polaroid img { display: block; width: auto; height: auto; max-width: 100%; max-height: 58vh; aspect-ratio: auto; object-fit: contain; }
+.recuerdo .polaroid .sinfoto { width: min(300px, 70vw); height: auto; aspect-ratio: 4 / 5; font-size: 1.6rem; }
+.recuerdo .polaroid figcaption { width: 0; min-width: 100%; font-size: 1.5rem; color: var(--carmesi); }
 .recuerdo-texto { align-self: stretch; margin: 0; padding: 1rem 1.2rem; border-radius: 8px; background: var(--crema); color: var(--tinta); font: 1.02rem/1.65 var(--f-carta); text-align: center; text-wrap: pretty; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
 .recuerdo-texto b { display: block; font: 700 .72rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--rojo); margin-bottom: .3rem; }
 .vale.premio { animation: sale .6s cubic-bezier(.2,.9,.3,1.15); }
@@ -335,7 +337,7 @@ const ANIO  = 2026;
 
 // Un objeto por día. Campos: titulo, saludo, texto, despedida, foto, vale, link, juego (todos opcionales menos texto).
 // juego: { titulo, fichas: [...] } → un memorice; si el día tiene vale, aparece al ganar.
-//   fichas pueden ser emojis ("💋") o fotos ({ src, pie, texto, pos }); pos (opcional) elige qué parte se ve al recortar, ej. "50% 75%"; con fotos, cada pareja muestra su recuerdo en grande.
+//   fichas pueden ser emojis ("💋") o fotos ({ src, pie, texto, pos }); pos (opcional) elige qué parte se ve en la cartita chica, ej. "50% 75%" (en grande la foto sale completa); con fotos, cada pareja muestra su recuerdo en grande.
 // Son ejemplos: cámbialos por recuerdos y chistes internos de ustedes.
 const DIAS = [
   /* 1 */ {
@@ -363,13 +365,13 @@ Hoy te toca jugar un poquito: da vuelta las cartitas y encuentra las parejas. Ca
       // 6 fotos = 6 parejas. Al encontrar una pareja, la foto sale en grande con su recuerdo.
       // Mientras falte una foto, se muestra un recuadro rosado con su pie.
       fichas: [
-        { src: "fotos/dia2-1.jpg", pie: "La primera foto que te saqué",
+        { src: "fotos/dia2-1.jpg", pie: "La primera foto que te saqué", pos: "30% 42%",
           texto: "Esta es la primera foto que te saqué (sin tu consentimiento, jeje). No pude evitar sacártela: te veías tan hermosa que necesitaba tener guardada tu carita." },
         { src: "fotos/dia2-2.jpg", pie: "La primera con tu consentimiento",
           texto: "Bueno, esta es la segunda foto que te saqué (y la primera con tu consentimiento). Es tan bonito ver tu sonrisa. Ese día lo guardo en mi corazón, es uno de mis días favoritos :)" },
         { src: "fotos/dia2-3.jpg", pie: "Nuestra primera foto juntos", pos: "50% 75%",
           texto: "Esta es la primera foto que nos sacamos juntos, cuando fuimos al Parque Araucano. También fue un hermoso día, en el que estuvimos acostados en el pastito regaloneando." },
-        { src: "fotos/dia2-4.jpg", pie: "Nuestro día en el museo",
+        { src: "fotos/dia2-4.jpg", pie: "Nuestro día en el museo", pos: "50% 38%",
           texto: "Una fotito de cuando fuimos al museo. Al principio te quería llevar a la iglesia para proyectarnos, jeje, pero terminamos en tu hábitat, con las obras de arte. Y quién diría que a la mayor obra de arte que existe en la vida tengo el privilegio de decirle polola." },
         { src: "fotos/dia2-5.jpg", pie: "Foto 5", texto: "Escribe aquí qué pasó ese día." },
         { src: "fotos/dia2-6.jpg", pie: "Foto 6", texto: "Escribe aquí qué pasó ese día." },
@@ -515,7 +517,7 @@ function imagen(f) {
   // Foto con respaldo: si el archivo aún no existe, muestra un recuadro con el pie.
   const img = document.createElement("img");
   img.alt = f.pie || "Foto de nosotros"; img.draggable = false;
-  if (f.pos) img.style.objectPosition = f.pos;   // qué parte de la foto se ve si hay que recortarla
+  if (f.pos) img.style.objectPosition = f.pos;   // qué parte de la foto se ve en la cartita chica
   img.onerror = () => { const d = document.createElement("div"); d.className = "sinfoto"; d.textContent = f.pie || "Foto"; img.replaceWith(d); };
   img.src = f.src;
   return img;
