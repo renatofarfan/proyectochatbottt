@@ -417,6 +417,11 @@ const orden = [1,2,7,15,20,11,3,9,18,5,13,22,24,17,8,12,21,4,16,10,23,6,14,19];
 const etiquetas = {};
 const variantes = ["v-rayas", "v-puntos", "v-oro", "v-rosa"];
 
+// #reiniciar al final del link: vuelve a cerrar todas las puertas y los juegos en este navegador
+if (location.hash === "#reiniciar") {
+  try { localStorage.removeItem("adviento-abiertas"); localStorage.removeItem("adviento-juegos"); } catch (e) {}
+  history.replaceState(null, "", location.pathname + location.search);
+}
 let abiertas = new Set();
 try { abiertas = new Set(JSON.parse(localStorage.getItem("adviento-abiertas") || "[]")); } catch (e) {}
 function guardar() { try { localStorage.setItem("adviento-abiertas", JSON.stringify([...abiertas])); } catch (e) {} }
