@@ -67,6 +67,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
 | `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
 | `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
+| `juego`     | Memorice: `{ titulo: "...", fichas: [6 emojis] }`. Si el día tiene `vale`, el vale queda escondido y aparece al ganar. |
 
 Otros ajustes en el script:
 
@@ -76,14 +77,15 @@ Otros ajustes en el script:
   Con `true`, igual se puede revisar todo agregando `#preview` al final del link.
 - `grandes` — qué días son puertas grandes (deben ser 4).
 - `orden` — en qué orden aparecen las puertas en la grilla.
-- El navegador recuerda qué puertas ya se abrieron (localStorage, clave `adviento-abiertas`).
+- El navegador recuerda qué puertas ya se abrieron (localStorage, clave `adviento-abiertas`)
+  y qué juegos ya se ganaron (clave `adviento-juegos`), para que el vale siga visible al reabrir la carta.
 
 ## Estado de los 24 días
 
 | Día | Estado |
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
-| 2   | ⏳ Ejemplo provisorio ("Seguimos celebrando", con un vale por una cita de cumplemes). También es cumplemes. |
+| 2   | 🟡 **Armado, falta su visto bueno.** Título "¡Feliz cumplemes! (de nuevo)", texto corto provisorio, un memorice de 6 parejas (💋🌹💌🍫🧸🥂) y, al ganarlo, el vale "Vale por una cita de cumplemes (tú eliges dónde)". Despedida "Te amo, mi Tefifi". Falta que él confirme o cambie el texto y la razón por la que la ama. |
 | 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
 | 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 

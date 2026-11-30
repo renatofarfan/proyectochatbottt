@@ -231,6 +231,23 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
 }
 .vale small { display: block; font-family: var(--f-body); font-style: normal; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); font-weight: 700; margin-bottom: .2rem; }
 .carta a { color: var(--rojo); font-weight: 700; }
+
+/* Juego: memorice dentro de la carta */
+.juego { display: grid; gap: .7rem; justify-items: center; padding: 1rem .6rem; border-radius: 10px; background: rgba(244,195,200,.35); border: 1.5px solid rgba(232,191,99,.7); }
+.juego-titulo { margin: 0; font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: 1.2rem; color: var(--carmesi); text-align: center; }
+.juego-info { margin: 0; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--rojo); font-variant-numeric: tabular-nums; }
+.tablero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(340px, 100%); }
+.ficha { position: relative; aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer; perspective: 600px; font: inherit; }
+.ficha span { position: absolute; inset: 0; border-radius: 8px; display: grid; place-items: center; backface-visibility: hidden; transition: transform .45s cubic-bezier(.3,.7,.25,1); }
+.ficha .atras { background: radial-gradient(circle at 50% 40%, var(--rojo), var(--carmesi) 60%, #6a0c1a); box-shadow: inset 0 0 0 1.5px var(--oro), 0 3px 6px rgba(60,0,12,.3); }
+.ficha .atras svg { width: 42%; fill: var(--oro); }
+.ficha .frente { background: #fff; transform: rotateY(180deg); font-size: clamp(1.5rem, 7vw, 2rem); box-shadow: inset 0 0 0 1.5px var(--oro), 0 3px 6px rgba(60,0,12,.2); }
+.ficha.vuelta .atras { transform: rotateY(-180deg); }
+.ficha.vuelta .frente { transform: rotateY(0); }
+.ficha.par .frente { background: #fde8ea; box-shadow: inset 0 0 0 2px var(--rojo); }
+.ficha:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; border-radius: 9px; }
+.juego-otra { border: 0; background: none; color: var(--rojo); font: 700 .85rem var(--f-body); text-decoration: underline; cursor: pointer; }
+.vale.premio { animation: sale .6s cubic-bezier(.2,.9,.3,1.15); }
 .cerrar {
   justify-self: center; border: 0; border-radius: 999px;
   background: var(--carmesi); color: var(--crema);
@@ -242,7 +259,8 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
 
 @media (prefers-reduced-motion: reduce) {
   .puerta .tapa { transition: none; }
-  .puerta.hoy .tapa, .carta, .puerta.tiembla .tapa { animation: none; }
+  .puerta.hoy .tapa, .carta, .puerta.tiembla .tapa, .vale.premio { animation: none; }
+  .ficha span { transition: none; }
 }
 </style>
 
@@ -276,6 +294,7 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
       <h2 id="c-titulo"></h2>
       <p class="saludo" id="c-saludo"></p>
       <div class="cuerpo" id="c-texto"></div>
+      <div class="juego" id="c-juego" hidden></div>
       <div class="vale" id="c-vale" hidden></div>
       <p class="despedida" id="c-despedida"></p>
       <span class="firma" id="c-firma"></span>
@@ -292,7 +311,8 @@ const PARA  = "Para mi Tefi <3";   // aparece arriba
 const FIRMA = "— tu nanito";        // firma de cada carta
 const ANIO  = 2026;
 
-// Un objeto por día. Campos: titulo, texto, vale (opcional), link (opcional).
+// Un objeto por día. Campos: titulo, saludo, texto, despedida, foto, vale, link, juego (todos opcionales menos texto).
+// juego: { titulo, fichas: [6 emojis] } → un memorice; si el día tiene vale, aparece al ganar.
 // Son ejemplos: cámbialos por recuerdos y chistes internos de ustedes.
 const DIAS = [
   /* 1 */ {
@@ -309,7 +329,19 @@ Eres lo más maravilloso que me ha pasado en la vida. Me alegras tanto los días
 Te amo, Stephanie, y te seguiré amando con todo mi ser. Nada del mundo ni de la vida hará que este amor por ti se desvanezca.`,
     despedida: "Te amo, mi Tefifi",
   },
-  /* 2 */ { titulo: "Seguimos celebrando", texto: "Un solo día no alcanza para celebrarte, así que nuestro cumplemes dura dos.", vale: "Vale por una cita de cumplemes\n(tú eliges dónde)" },
+  /* 2 */ {
+    titulo: "¡Feliz cumplemes! (de nuevo)",
+    saludo: "Hola otra vez, mi amor:",
+    texto: `Sí, otra vez feliz cumplemes, porque un solo día no me alcanza para celebrarte.
+
+Hoy te toca jugar un poquito: da vuelta las cartitas y encuentra todas las parejas. Si lo logras, te ganas un premio.`,
+    juego: {
+      titulo: "Memorice del amor",
+      fichas: ["💋", "🌹", "💌", "🍫", "🧸", "🥂"],   // 6 parejas
+    },
+    vale: "Vale por una cita de cumplemes\n(tú eliges dónde)",   // aparece al ganar el juego
+    despedida: "Te amo, mi Tefifi",
+  },
   /* 3 */ { titulo: "Nuestro primer beso", texto: "Un día 3 nos dimos nuestro primer beso, y todavía me acuerdo de todo.\nEscribe aquí dónde fue y qué sentiste.\n\nHoy te debo uno igual de bueno.", vale: "Vale por un beso\nde esos que no se olvidan" },
   /* 4 */ { titulo: "Una canción", texto: "Esta canción me hace pensar en ti.", link: { texto: "Escúchala aquí", url: "https://open.spotify.com/" } },
   /* 5 */ { titulo: "3 cosas que amo de ti", texto: "1. …\n2. …\n3. …" },
@@ -426,14 +458,64 @@ function mostrar(n) {
     p.appendChild(a); t.appendChild(p);
   }
   const v = document.getElementById("c-vale");
-  v.hidden = !d.vale;
+  v.classList.remove("premio");
   if (d.vale) { v.innerHTML = "<small>Cupón canjeable</small>"; v.append(d.vale); }
+  v.hidden = !d.vale || (d.juego && !ganados.has(n));
+  const j = document.getElementById("c-juego");
+  j.hidden = !d.juego;
+  if (d.juego) memorice(j, n, d, v);
   document.getElementById("c-firma").textContent = FIRMA;
   ultimoFoco = document.activeElement;
   velo.hidden = false;
   document.getElementById("cerrar").focus();
   document.querySelector(".carta").scrollTop = 0;
 }
+/* Memorice: encuentra las parejas; al ganar aparece el vale */
+let ganados = new Set();
+try { ganados = new Set(JSON.parse(localStorage.getItem("adviento-juegos") || "[]")); } catch (e) {}
+function memorice(cont, n, d, vale) {
+  const fichas = [...d.juego.fichas, ...d.juego.fichas];
+  for (let i = fichas.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [fichas[i], fichas[k]] = [fichas[k], fichas[i]]; }
+  const total = d.juego.fichas.length;
+  let elegidas = [], pares = 0, intentos = 0, espera = false;
+  cont.innerHTML = "";
+  const h = document.createElement("p"); h.className = "juego-titulo"; h.textContent = d.juego.titulo || "Encuentra las parejas";
+  const info = document.createElement("p"); info.className = "juego-info";
+  const tab = document.createElement("div"); tab.className = "tablero";
+  const otra = document.createElement("button"); otra.type = "button"; otra.className = "juego-otra"; otra.textContent = "Jugar otra vez"; otra.hidden = true;
+  otra.addEventListener("click", () => memorice(cont, n, d, vale));
+  const contar = () => info.textContent = pares === total ? `¡Ganaste! · ${intentos} intentos` : `Parejas ${pares} de ${total} · Intentos ${intentos}`;
+  fichas.forEach((e) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ficha"; b.setAttribute("aria-label", "Cartita boca abajo");
+    b.innerHTML = `<span class="atras">${CORAZON}</span><span class="frente">${e}</span>`;
+    b.addEventListener("click", () => {
+      if (espera || b.classList.contains("vuelta")) return;
+      b.classList.add("vuelta"); b.setAttribute("aria-label", e);
+      elegidas.push([b, e]);
+      if (elegidas.length < 2) return;
+      intentos++;
+      const [[b1, e1], [b2, e2]] = elegidas; elegidas = [];
+      if (e1 === e2) {
+        pares++; b1.classList.add("par"); b2.classList.add("par");
+        if (pares === total) {
+          ganados.add(n); try { localStorage.setItem("adviento-juegos", JSON.stringify([...ganados])); } catch (err) {}
+          otra.hidden = false;
+          chispas(tab);
+          if (d.vale && vale.hidden) { vale.hidden = false; vale.classList.add("premio"); setTimeout(() => vale.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" }), 300); }
+        }
+      } else {
+        espera = true;
+        setTimeout(() => { b1.classList.remove("vuelta"); b2.classList.remove("vuelta"); b1.setAttribute("aria-label", "Cartita boca abajo"); b2.setAttribute("aria-label", "Cartita boca abajo"); espera = false; }, 800);
+      }
+      contar();
+    });
+    tab.appendChild(b);
+  });
+  contar();
+  cont.append(h, info, tab, otra);
+}
+
 function cerrar() { velo.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
 document.getElementById("cerrar").addEventListener("click", cerrar);
 velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
