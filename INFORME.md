@@ -72,10 +72,10 @@ Campos de cada día (todos opcionales menos `texto`):
 
 Otros ajustes en el script:
 
-- `BLOQUEAR_POR_FECHA` — hoy está en `false` para poder revisar todas las cartas.
-  **Antes de mandárselo hay que ponerlo en `true`**, así cada puerta se abre solo desde su día
-  (1 al 24 de diciembre de 2026, con la hora del teléfono de ella).
-  Con `true`, igual se puede revisar todo agregando `#preview` al final del link.
+- `BLOQUEAR_POR_FECHA` — **ya está en `true`**: cada puerta se abre solo desde su día
+  (1 al 24 de diciembre de 2026, a las 00:00 con la hora del teléfono de ella). Las puertas
+  futuras se ven con candado y "en N días". Para revisar todo, agregar `#preview` al final del link.
+  Plan: él escribe cada día la carta del día siguiente (el 2 hace la del 3, y así).
 - `grandes` — qué días son puertas grandes (deben ser 4).
 - `orden` — en qué orden aparecen las puertas en la grilla.
 - El navegador recuerda qué puertas ya se abrieron (localStorage, clave `adviento-abiertas`)
@@ -99,7 +99,7 @@ Cuando él mande un día nuevo:
 ## Pendientes
 
 1. Escribir los días 2 al 24.
-2. Antes de entregárselo: poner `BLOQUEAR_POR_FECHA = true`.
+2. ~~Poner `BLOQUEAR_POR_FECHA = true`~~ ✅ hecho.
 3. Publicarlo en algún lugar donde ella no lo vea antes de tiempo (ver abajo) y mandarle el link.
 
 ## Para que ella no lo vea antes de tiempo
