@@ -16,7 +16,8 @@ Lo firma "tu nanito".
 calendario-adviento/
 ├── index.html      ← toda la página (HTML + CSS + JS, sin dependencias)
 ├── fotos/
-│   └── dia1.jpg    ← foto de la carta del día 1
+│   ├── dia1.jpg    ← foto de la carta del día 1
+│   └── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (pendientes)
 └── INFORME.md      ← este informe
 ```
 
@@ -67,7 +68,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
 | `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
 | `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
-| `juego`     | Memorice: `{ titulo: "...", fichas: [6 emojis] }`. Si el día tiene `vale`, el vale queda escondido y aparece al ganar. |
+| `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto }`; con fotos, al encontrar cada pareja la foto sale en grande con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
 
 Otros ajustes en el script:
 
@@ -85,7 +86,7 @@ Otros ajustes en el script:
 | Día | Estado |
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
-| 2   | 🟡 **Armado, falta su visto bueno.** Título "¡Feliz cumplemes! (de nuevo)", texto corto provisorio, un memorice de 6 parejas (💋🌹💌🍫🧸🥂) y, al ganarlo, el vale "Vale por una cita de cumplemes (tú eliges dónde)". Despedida "Te amo, mi Tefifi". Falta que él confirme o cambie el texto y la razón por la que la ama. |
+| 2   | 🟡 **Armado, faltan las fotos.** Título "¡Feliz cumplemes! (de nuevo)", texto corto provisorio, memorice de 6 fotos (`fotos/dia2-1.jpg` … `fotos/dia2-6.jpg`): al encontrar cada pareja la foto sale en grande con lo que pasó ese día. Al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". Falta: las 6 fotos con su pie y su historia, y que él confirme el texto de la carta. |
 | 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
 | 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
