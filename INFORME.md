@@ -18,7 +18,7 @@ calendario-adviento/
 ├── fotos/
 │   ├── dia1.jpg    ← foto de la carta del día 1
 │   ├── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (las 6 listas)
-│   └── dia3.jpg    ← foto de los dos para el laberinto del día 3 (FALTA SUBIRLA)
+│   └── dia3.jpg    ← foto de los dos (el beso) para el laberinto del día 3
 └── INFORME.md      ← este informe
 ```
 
@@ -89,7 +89,7 @@ Otros ajustes en el script:
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
 | 2   | ✅ **Listo.** Título "¡Feliz cumplemes otra vez!!!", saludo "Hola otra vez, mi amor:" y el texto de él (cumplemes el 1 y el 2, y la invitación al juego). Memorice de 6 fotos, todas listas: `dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos" (Parque Araucano), `dia2-4.jpg` "Nuestro día en el museo", `dia2-5.jpg` "El día del curita", `dia2-6.jpg` "Cuando pedimos la hora" (unión civil). Cada pareja abre la foto en grande con su recuerdo; al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". |
-| 3   | ✅ **Listo, falta la foto.** Laberinto "Llega hasta mí": ella recorre el laberinto hasta llegar a él. Al ganar se abre la carta navideña "Llegaste hasta mí" con la foto (pie "3 de junio"), su texto del primer beso ("La vez que probé el cielo…", Jardín Japonés, las flores ahogadas) y la despedida "Te amo". Título de la carta del día: "Encuéntrame" (el texto de introducción lo escribió Claude; se puede cambiar). **Pendiente:** subir la foto de los dos como `fotos/dia3.jpg` y ajustar `ella`, `cara` y `zoom` según la foto. |
+| 3   | ✅ **Listo.** Laberinto "Llega hasta mí": ella recorre el laberinto hasta llegar a él. Al ganar se abre la carta navideña "Llegaste hasta mí" con la foto (pie "3 de junio"), su texto del primer beso ("La vez que probé el cielo…", Jardín Japonés, las flores ahogadas) y la despedida "Te amo". Título de la carta del día: "Encuéntrame" (el texto de introducción lo escribió Claude; se puede cambiar). Foto `fotos/dia3.jpg` (el beso): ella es la mitad izquierda, con `caras: { ella: [0.25, 0.34], yo: [0.71, 0.34] }` y `zoom: 1.05`. |
 | 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
 La idea de las cartas: en cada una le dice **una razón por la que la ama** (así lo anuncia la carta del día 1).
