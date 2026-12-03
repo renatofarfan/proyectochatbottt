@@ -17,7 +17,8 @@ calendario-adviento/
 ├── index.html      ← toda la página (HTML + CSS + JS, sin dependencias)
 ├── fotos/
 │   ├── dia1.jpg    ← foto de la carta del día 1
-│   └── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (las 6 listas)
+│   ├── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (las 6 listas)
+│   └── dia3.jpg    ← foto de los dos para el laberinto del día 3 (FALTA SUBIRLA)
 └── INFORME.md      ← este informe
 ```
 
@@ -68,6 +69,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
 | `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
 | `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
+| `laberinto` | Laberinto del día 3: `{ titulo, foto, ella, cara, zoom, caras, carta: { titulo, pie, texto, despedida } }`. La foto se corta por la mitad: `ella` dice en qué mitad sale ella (`"izquierda"` o `"derecha"`), `cara` la altura de las caras (0 arriba, 1 abajo), `zoom` cuánto se acerca a la cara, y `caras` (opcional) el centro exacto de cada cara, ej. `{ ella: [0.25, 0.4], yo: [0.75, 0.38] }`. Ella (su mitad, en un círculo con borde dorado) recorre un laberinto 8×8 nuevo cada vez, que se juega con las flechas o WASD en el computador y en el celular deslizando el dedo (avanza por el pasillo hasta el próximo cruce), tocando hacia dónde ir o con los botones de flechas. Va dejando una estela de corazoncitos y él la espera en la meta latiendo y con destellos. Al llegar, las dos mitades se juntan, cae confeti de corazones y se abre la `carta` como una carta navideña (borde de bastón de caramelo, acebo dorado, foto completa en polaroid). Después queda el botón "Leer mi carta". Si falta la foto, los avatares salen con una "T" y una "N". |
 | `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto, pos }`; con fotos, al encontrar cada pareja la foto sale en grande y completa (sin recorte) con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
 
 Otros ajustes en el script:
@@ -87,7 +89,7 @@ Otros ajustes en el script:
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
 | 2   | ✅ **Listo.** Título "¡Feliz cumplemes otra vez!!!", saludo "Hola otra vez, mi amor:" y el texto de él (cumplemes el 1 y el 2, y la invitación al juego). Memorice de 6 fotos, todas listas: `dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos" (Parque Araucano), `dia2-4.jpg` "Nuestro día en el museo", `dia2-5.jpg` "El día del curita", `dia2-6.jpg` "Cuando pedimos la hora" (unión civil). Cada pareja abre la foto en grande con su recuerdo; al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". |
-| 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
+| 3   | ✅ **Listo, falta la foto.** Laberinto "Llega hasta mí": ella recorre el laberinto hasta llegar a él. Al ganar se abre la carta navideña "Llegaste hasta mí" con la foto (pie "3 de junio"), su texto del primer beso ("La vez que probé el cielo…", Jardín Japonés, las flores ahogadas) y la despedida "Te amo". Título de la carta del día: "Encuéntrame" (el texto de introducción lo escribió Claude; se puede cambiar). **Pendiente:** subir la foto de los dos como `fotos/dia3.jpg` y ajustar `ella`, `cara` y `zoom` según la foto. |
 | 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
 La idea de las cartas: en cada una le dice **una razón por la que la ama** (así lo anuncia la carta del día 1).
