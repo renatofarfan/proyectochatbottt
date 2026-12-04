@@ -79,6 +79,7 @@ Otros ajustes en el script:
 - `BLOQUEAR_POR_FECHA` — **está en `true`**: cada puerta se abre solo desde su día
   (1 al 24 de diciembre de 2026, a las 00:00 con la hora del teléfono de ella). Las puertas
   futuras se ven con candado y "en N días". Para revisar todo, agregar `#preview` al final del link.
+  Al tocar una puerta cerrada sale un aviso: "Esta puertita se abre el N de diciembre 🎁 · Faltan N días, ten paciencia mi amor ❤".
   Plan: él escribe cada día la carta del día siguiente (el 2 hace la del 3, y así).
 - `grandes` — qué días son puertas grandes (deben ser 4).
 - `orden` — en qué orden aparecen las puertas en la grilla.

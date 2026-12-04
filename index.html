@@ -438,6 +438,15 @@ body.con-puzzle #nieve { z-index: 19; }
 .carta-navidad .firma { font-family: var(--f-mano); font-size: 1.5rem; color: var(--carmesi); text-align: right; margin-top: -.5rem; }
 .confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
 
+/* Aviso de puerta cerrada */
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 50; width: max-content; max-width: calc(100% - 32px);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+  background: var(--crema); color: var(--carmesi); border-radius: 14px; padding: .75rem 1.1rem; text-align: center; white-space: pre-line;
+  font: italic 600 1rem/1.4 var(--f-display); box-shadow: 0 10px 24px rgba(0,0,0,.4), inset 0 0 0 1.5px var(--oro);
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
 @media (prefers-reduced-motion: reduce) {
   .carta-navidad { animation: none; }
   .puerta .tapa { transition: none; }
@@ -699,9 +708,20 @@ function pintar() {
   });
 }
 
+/* Aviso cuando toca una puerta que aún no se abre */
+let avisoT = null;
+function avisar(txt) {
+  let a = document.getElementById("toast");
+  if (!a) { a = document.createElement("div"); a.id = "toast"; a.className = "toast"; a.setAttribute("role", "status"); document.body.appendChild(a); }
+  a.textContent = txt; a.classList.remove("on"); void a.offsetWidth; a.classList.add("on");
+  clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove("on"), 3000);
+}
+
 function abrir(n, boton) {
   if (!diaDesbloqueado(n)) {
     boton.classList.remove("tiembla"); void boton.offsetWidth; boton.classList.add("tiembla");
+    const f = diasFaltan(n);
+    avisar(`Esta puertita se abre el ${n} de diciembre 🎁\n${f === 1 ? "Solo falta 1 día" : `Faltan ${f} días`}, ten paciencia mi amor ❤`);
     return;
   }
   const yaAbierta = abiertas.has(n);
