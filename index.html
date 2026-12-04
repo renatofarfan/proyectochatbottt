@@ -294,13 +294,8 @@ body.con-puzzle #nieve { z-index: 19; }
   border: 1.5px solid rgba(232,191,99,.6); background: rgba(0,0,0,.2); color: var(--oro);
   font: 600 1.1rem var(--f-body); cursor: pointer; display: grid; place-items: center;
 }
-.pz-barra { width: min(460px, 100%); display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex: none; }
+.pz-barra { width: min(460px, 100%); display: flex; align-items: center; justify-content: center; gap: .6rem; flex: none; }
 .pz-info { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--oro); font-variant-numeric: tabular-nums; }
-.pz-pista {
-  border: 1.5px solid rgba(232,191,99,.75); border-radius: 999px; background: rgba(232,191,99,.12); color: var(--oro);
-  font: 600 .85rem var(--f-body); padding: .38rem .9rem; cursor: pointer;
-}
-.pz-pista:disabled { opacity: .55; cursor: default; }
 .pz-marco {
   position: relative; flex: none;
   width: min(100%, 460px, calc((100vh - 320px) * var(--ar)));
@@ -315,11 +310,6 @@ body.con-puzzle #nieve { z-index: 19; }
   display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr);
   gap: 4px; border-radius: 10px; transition: gap .8s ease;
 }
-.pz-tablero::before {
-  content: ""; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
-  background: var(--foto) center / cover no-repeat; opacity: .1; transition: opacity .5s ease;
-}
-.pz-tablero.pista::before { opacity: .65; }
 .pz-casilla {
   position: relative; border: 0; padding: 0; margin: 0; border-radius: 9px; cursor: pointer;
   background: rgba(255,245,236,.03) no-repeat; box-shadow: inset 0 0 0 1px rgba(232,191,99,.3);
@@ -344,7 +334,6 @@ body.con-puzzle #nieve { z-index: 19; }
   to   { box-shadow: 0 0 0 3px #f6dc9a, 0 0 38px 12px rgba(232,191,99,.7), 0 20px 40px rgba(20,0,4,.55); }
 }
 .pz-marco.completo .pz-tablero { gap: 0; overflow: hidden; }
-.pz-marco.completo .pz-tablero::before { opacity: 0; }
 .pz-tablero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--foto) center / cover no-repeat; opacity: 0; transition: opacity .6s ease .7s; }
 .pz-marco.completo .pz-tablero::after { opacity: 1; }
 .pz-marco.completo .pz-casilla { border-radius: 0; box-shadow: none; }
@@ -516,7 +505,6 @@ body.con-puzzle #nieve { z-index: 19; }
   </div>
   <div class="pz-barra">
     <span class="pz-info" id="pz-info"></span>
-    <button class="pz-pista" id="pz-pista" type="button">Ver pista 💡</button>
   </div>
   <div class="pz-marco" id="pz-marco"><div class="pz-tablero" id="pz-tablero"></div></div>
   <div class="pz-pie">
@@ -852,7 +840,7 @@ function memorice(cont, n, d, vale) {
 const pz = document.getElementById("puzzle");
 const pzTab = document.getElementById("pz-tablero"), pzMarco = document.getElementById("pz-marco");
 const pzBandeja = document.getElementById("pz-bandeja"), pzFin = document.getElementById("pz-fin");
-const pzInfo = document.getElementById("pz-info"), pzPista = document.getElementById("pz-pista");
+const pzInfo = document.getElementById("pz-info");
 let pzst = null, pzGen = 0, pzFoco = null;
 
 function fotoProvisoria() {
@@ -894,11 +882,6 @@ function cerrarPuzzle() {
 document.getElementById("pz-x").addEventListener("click", cerrarPuzzle);
 document.getElementById("pz-nota").addEventListener("click", () => pzst && mostrar(pzst.n));
 document.getElementById("pz-otra").addEventListener("click", () => pzst && armarPuzzle(pzst.n, pzst.d, pzst.src, pzst.ar, false));
-pzPista.addEventListener("click", () => {
-  const gen = pzGen;
-  pzTab.classList.add("pista"); pzPista.disabled = true;
-  setTimeout(() => { if (gen !== pzGen) return; pzTab.classList.remove("pista"); pzPista.disabled = false; }, 2000);
-});
 
 function armarPuzzle(n, d, src, ar, yaGanado) {
   const gen = ++pzGen;
@@ -907,8 +890,7 @@ function armarPuzzle(n, d, src, ar, yaGanado) {
   pz.style.setProperty("--ar", ar); pz.style.setProperty("--cols", cols); pz.style.setProperty("--rows", rows);
   pz.style.setProperty("--car", ar * rows / cols); pz.style.setProperty("--foto", `url("${src}")`);
   pzTab.innerHTML = ""; pzBandeja.innerHTML = ""; pzFin.hidden = true;
-  pzTab.classList.remove("pista", "eligiendo"); pzMarco.classList.remove("completo");
-  pzPista.disabled = false; pzPista.hidden = false;
+  pzTab.classList.remove("eligiendo"); pzMarco.classList.remove("completo");
   pzst.casillas = Array.from({ length: total }, (_, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "pz-casilla";
@@ -1039,7 +1021,7 @@ function miniCorazones(el) {
 function ganarPuzzle(primeraVez) {
   const { n, gen } = pzst;
   ganados.add(n); try { localStorage.setItem("adviento-juegos", JSON.stringify([...ganados])); } catch (err) {}
-  pzMarco.classList.add("completo"); pzPista.hidden = true; pzBandeja.innerHTML = "";
+  pzMarco.classList.add("completo"); pzBandeja.innerHTML = "";
   contarPuzzle();
   const fin = () => { if (gen !== pzGen) return; pzFin.hidden = false; document.getElementById("pz-nota").focus({ preventScroll: true }); };
   if (primeraVez) { confetiPuzzle(); setTimeout(fin, 2000); } else fin();
