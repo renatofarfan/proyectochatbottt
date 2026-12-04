@@ -272,11 +272,131 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
 .cerrar:hover { background: var(--rojo); }
 .cerrar:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
 
+/* Día 4: rompecabezas a pantalla completa */
+.puzzle {
+  position: fixed; inset: 0; z-index: 18; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(ellipse at 50% -10%, #8a1324 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #3e0610 0%, transparent 55%),
+    var(--vino);
+  color: var(--crema);
+  --cols: 3; --rows: 4; --ar: .75; --car: 1;
+}
+body.con-puzzle { overflow: hidden; }
+body.con-puzzle #nieve { z-index: 19; }
+.pz-cab { position: relative; width: min(460px, 100%); display: grid; justify-items: center; gap: .2rem; flex: none; }
+.pz-cab h2 { margin: 0; font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.05; color: var(--crema); text-shadow: 0 2px 0 #3e0610, 0 0 24px rgba(232,191,99,.45); }
+.pz-cab .adorno { width: min(220px, 60%); }
+.pz-x {
+  position: absolute; top: 0; right: 0; width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid rgba(232,191,99,.6); background: rgba(0,0,0,.2); color: var(--oro);
+  font: 600 1.1rem var(--f-body); cursor: pointer; display: grid; place-items: center;
+}
+.pz-barra { width: min(460px, 100%); display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex: none; }
+.pz-info { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--oro); font-variant-numeric: tabular-nums; }
+.pz-pista {
+  border: 1.5px solid rgba(232,191,99,.75); border-radius: 999px; background: rgba(232,191,99,.12); color: var(--oro);
+  font: 600 .85rem var(--f-body); padding: .38rem .9rem; cursor: pointer;
+}
+.pz-pista:disabled { opacity: .55; cursor: default; }
+.pz-marco {
+  position: relative; flex: none;
+  width: min(100%, 460px, calc((100vh - 320px) * var(--ar)));
+  width: min(100%, 460px, calc((100dvh - 320px) * var(--ar)));
+  padding: 7px; border-radius: 16px;
+  background: linear-gradient(160deg, #7d0f20, #4d0812);
+  box-shadow: 0 20px 40px rgba(20,0,4,.55), inset 0 0 0 1.5px rgba(232,191,99,.55);
+  transition: box-shadow .8s, padding .8s;
+}
+.pz-tablero {
+  position: relative; width: 100%; aspect-ratio: var(--ar);
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr);
+  gap: 4px; border-radius: 10px; transition: gap .8s ease;
+}
+.pz-tablero::before {
+  content: ""; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+  background: var(--foto) center / cover no-repeat; opacity: .1; transition: opacity .5s ease;
+}
+.pz-tablero.pista::before { opacity: .65; }
+.pz-casilla {
+  position: relative; border: 0; padding: 0; margin: 0; border-radius: 9px; cursor: pointer;
+  background: rgba(255,245,236,.03) no-repeat; box-shadow: inset 0 0 0 1px rgba(232,191,99,.3);
+  transition: box-shadow .3s, border-radius .8s ease;
+}
+.pz-tablero.eligiendo .pz-casilla:not(.puesta) { box-shadow: inset 0 0 0 1.5px rgba(232,191,99,.75), inset 0 0 14px rgba(232,191,99,.18); }
+.pz-casilla.puesta { cursor: default; background-image: var(--foto); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.pz-casilla:focus-visible { outline: 3px solid var(--oro); outline-offset: 1px; }
+.pz-casilla.destello::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  animation: destello .9s ease-out forwards;
+}
+@keyframes destello {
+  0% { box-shadow: inset 0 0 0 3px #fff3c4, 0 0 0 0 rgba(232,191,99,.9); background: rgba(255,236,170,.55); }
+  100% { box-shadow: inset 0 0 0 0 transparent, 0 0 22px 10px rgba(232,191,99,0); background: transparent; }
+}
+.pz-casilla.no, .pz-pieza.no { animation: no .4s; }
+/* Victoria: sin divisiones y con marco brillante */
+.pz-marco.completo { padding: 5px; animation: marco 1.6s ease-in-out infinite alternate; }
+@keyframes marco {
+  from { box-shadow: 0 0 0 2px var(--oro), 0 0 18px 4px rgba(232,191,99,.45), 0 20px 40px rgba(20,0,4,.55); }
+  to   { box-shadow: 0 0 0 3px #f6dc9a, 0 0 38px 12px rgba(232,191,99,.7), 0 20px 40px rgba(20,0,4,.55); }
+}
+.pz-marco.completo .pz-tablero { gap: 0; overflow: hidden; }
+.pz-marco.completo .pz-tablero::before { opacity: 0; }
+.pz-tablero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--foto) center / cover no-repeat; opacity: 0; transition: opacity .6s ease .7s; }
+.pz-marco.completo .pz-tablero::after { opacity: 1; }
+.pz-marco.completo .pz-casilla { border-radius: 0; box-shadow: none; }
+
+.pz-pie { width: min(100%, 560px); min-height: 118px; display: grid; place-items: center; flex: none; }
+.pz-bandeja {
+  width: 100%; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden;
+  padding: 12px; border-radius: 14px; scrollbar-width: thin; scrollbar-color: rgba(232,191,99,.5) transparent;
+  background: rgba(0,0,0,.24); box-shadow: inset 0 0 0 1.5px rgba(232,191,99,.3);
+  overscroll-behavior: contain;
+}
+.pz-bandeja:empty { display: none; }
+.pz-pieza {
+  flex: none; width: clamp(64px, 21vw, 92px); aspect-ratio: var(--car);
+  border-radius: 9px; background-image: var(--foto); background-repeat: no-repeat;
+  box-shadow: 0 0 0 1.5px rgba(232,191,99,.55), 0 4px 10px rgba(0,0,0,.45);
+  cursor: grab; touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+.pz-pieza.elegida { transform: translateY(-4px) scale(1.04); box-shadow: 0 0 0 3px var(--oro), 0 0 16px rgba(232,191,99,.75), 0 6px 12px rgba(0,0,0,.45); }
+.pz-pieza.arrastrando { opacity: .25; }
+.pz-pieza:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.pz-clon {
+  position: fixed; z-index: 19; pointer-events: none; border-radius: 9px; background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px var(--oro), 0 14px 26px rgba(0,0,0,.5);
+}
+.pz-fin { display: grid; justify-items: center; gap: .55rem; }
+.pz-nota {
+  border: 0; border-radius: 999px; cursor: pointer;
+  padding: .85rem 1.6rem; font: italic 700 1.15rem var(--f-display); color: var(--tinta);
+  background: linear-gradient(145deg, #f7dd98, var(--oro) 50%, var(--oro-osc));
+  animation: sale .6s cubic-bezier(.2,.9,.3,1.15), brilla 1.6s ease-in-out .6s infinite alternate;
+}
+@keyframes brilla {
+  from { box-shadow: 0 0 0 0 rgba(232,191,99,.5), 0 4px 0 #8a6420; }
+  to   { box-shadow: 0 0 26px 6px rgba(232,191,99,.65), 0 4px 0 #8a6420; }
+}
+.pz-nota:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+.pz-otra { border: 0; background: none; color: var(--rosa); font: 600 .85rem var(--f-body); text-decoration: underline; cursor: pointer; }
+.pz-carga { color: var(--tenue); font-family: var(--f-display); font-style: italic; }
+.mini-corazon { position: fixed; z-index: 19; pointer-events: none; width: 16px; fill: var(--rosa); filter: drop-shadow(0 0 4px rgba(244,195,200,.8)); animation: sube 1s ease-out forwards; }
+@keyframes sube { to { transform: translate(var(--dx), -46px) scale(.6) rotate(var(--rot)); opacity: 0; } }
+.confeti { position: fixed; top: -30px; z-index: 19; pointer-events: none; line-height: 1; animation: cae linear forwards; }
+@keyframes cae { to { transform: translate(var(--dx), calc(100vh + 60px)) rotate(var(--rot)); } }
+
 @media (prefers-reduced-motion: reduce) {
   .puerta .tapa { transition: none; }
   .puerta.hoy .tapa, .carta, .puerta.tiembla .tapa, .vale.premio { animation: none; }
   .ficha span { transition: none; }
   .recuerdo-caja { animation: none; }
+  .pz-marco.completo, .pz-nota, .pz-casilla.destello::after { animation: none; }
+  .pz-tablero, .pz-tablero::after, .pz-casilla, .pz-marco { transition: none; }
 }
 </style>
 
@@ -327,6 +447,26 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
   </div>
 </div>
 
+<div class="puzzle" id="puzzle" hidden role="dialog" aria-modal="true" aria-labelledby="pz-titulo">
+  <div class="pz-cab">
+    <h2 id="pz-titulo">Día 4 ✨</h2>
+    <div class="adorno" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.4.8-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+    <button class="pz-x" id="pz-x" type="button" aria-label="Volver al calendario">✕</button>
+  </div>
+  <div class="pz-barra">
+    <span class="pz-info" id="pz-info"></span>
+    <button class="pz-pista" id="pz-pista" type="button">Ver pista 💡</button>
+  </div>
+  <div class="pz-marco" id="pz-marco"><div class="pz-tablero" id="pz-tablero"></div></div>
+  <div class="pz-pie">
+    <div class="pz-bandeja" id="pz-bandeja" aria-label="Piezas del rompecabezas"></div>
+    <div class="pz-fin" id="pz-fin" hidden>
+      <button class="pz-nota" id="pz-nota" type="button"></button>
+      <button class="pz-otra" id="pz-otra" type="button">Armarlo otra vez</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ================================================================
    ✏️  EDITA AQUÍ  — todo lo personal está en este bloque
@@ -337,6 +477,7 @@ const ANIO  = 2026;
 
 // Un objeto por día. Campos: titulo, saludo, texto, despedida, foto, vale, link, juego (todos opcionales menos texto).
 // juego: { titulo, fichas: [...] } → un memorice; si el día tiene vale, aparece al ganar.
+// rompecabezas: { src } → la puerta abre un rompecabezas de 12 piezas con esa foto; al armarlo se lee la carta.
 //   fichas pueden ser emojis ("💋") o fotos ({ src, pie, texto, pos }); pos (opcional) elige qué parte se ve en la cartita chica, ej. "50% 75%" (en grande la foto sale completa); con fotos, cada pareja muestra su recuerdo en grande.
 // Son ejemplos: cámbialos por recuerdos y chistes internos de ustedes.
 const DIAS = [
@@ -383,7 +524,15 @@ Para celebrar jugaremos a algo: tendrás que encontrar las parejas de las fotos,
     despedida: "Te amo, mi Tefifi",
   },
   /* 3 */ { titulo: "Nuestro primer beso", texto: "Un día 3 nos dimos nuestro primer beso, y todavía me acuerdo de todo.\nEscribe aquí dónde fue y qué sentiste.\n\nHoy te debo uno igual de bueno.", vale: "Vale por un beso\nde esos que no se olvidan" },
-  /* 4 */ { titulo: "Una canción", texto: "Esta canción me hace pensar en ti.", link: { texto: "Escúchala aquí", url: "https://open.spotify.com/" } },
+  /* 4 */ {
+    // Rompecabezas de 12 piezas con la foto de los dos; al armarlo aparece el botón para leer la carta.
+    rompecabezas: { src: "fotos/dia4.jpg" },
+    texto: `Ya vamos por el día 4, como los meses que llevamos, jeje. Quise hacerte un rompecabezas ya que sé que te encantan; siempre me dices que quieres que nuestros hijos jueguen a estas cositas.
+
+Bueno, yo te hice uno de nosotros, cosa de que cuando tengamos un hijo en el futuro le mostremos esto y haga el rompecabezas.
+
+Te amo, mi ratoncita. Cada día me doy cuenta de cuánto más te amo y de cuánto más enamorado de ti estoy.`,
+  },
   /* 5 */ { titulo: "3 cosas que amo de ti", texto: "1. …\n2. …\n3. …" },
   /* 6 */ { titulo: "Vale por elegir la película", texto: "Sin reclamos de mi parte. Bueno, casi.", vale: "Vale por elegir la peli\nsin derecho a veto" },
   /* 7 */ { titulo: "Pista", texto: "Busca debajo de tu almohada 👀" },
@@ -474,7 +623,8 @@ function abrir(n, boton) {
   abiertas.add(n); guardar(); estado();
   boton.classList.add("abierta"); boton.classList.remove("hoy");
   if (!yaAbierta) chispas(boton);
-  setTimeout(() => mostrar(n), yaAbierta ? 0 : 650);
+  const d = DIAS[n - 1] || {};
+  setTimeout(() => d.rompecabezas ? abrirPuzzle(n, d) : mostrar(n), yaAbierta ? 0 : 650);
 }
 
 const velo = document.getElementById("velo");
@@ -597,12 +747,226 @@ function memorice(cont, n, d, vale) {
   cont.append(h, info, tab, otra);
 }
 
+/* Día 4: rompecabezas de 12 piezas. Se arrastra la pieza al tablero o se toca la pieza y luego su casilla. */
+const pz = document.getElementById("puzzle");
+const pzTab = document.getElementById("pz-tablero"), pzMarco = document.getElementById("pz-marco");
+const pzBandeja = document.getElementById("pz-bandeja"), pzFin = document.getElementById("pz-fin");
+const pzInfo = document.getElementById("pz-info"), pzPista = document.getElementById("pz-pista");
+let pzst = null, pzGen = 0, pzFoco = null;
+
+function fotoProvisoria() {
+  // Mientras no esté la foto real, se arma un dibujo para poder probar el juego.
+  const c = document.createElement("canvas"); c.width = 900; c.height = 1200;
+  const g = c.getContext("2d");
+  const fondo = g.createLinearGradient(0, 0, 900, 1200);
+  fondo.addColorStop(0, "#c8243a"); fondo.addColorStop(.55, "#9e1428"); fondo.addColorStop(1, "#5c0a17");
+  g.fillStyle = fondo; g.fillRect(0, 0, 900, 1200);
+  g.fillStyle = "rgba(244,195,200,.25)";
+  const corazonP = (x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .3);
+    g.bezierCurveTo(x, y, x - s * .5, y, x - s * .5, y + s * .3); g.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s);
+    g.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3); g.bezierCurveTo(x + s * .5, y, x, y, x, y + s * .3); g.fill(); };
+  for (let y = 40; y < 1200; y += 150) for (let x = 75; x < 900; x += 150) corazonP(x + (y / 150 % 2) * 75, y, 60);
+  g.fillStyle = "#e8bf63"; corazonP(450, 380, 300);
+  g.fillStyle = "#fff5ec"; g.textAlign = "center";
+  g.font = "italic 700 74px 'Playfair Display', Georgia, serif"; g.fillText("Aquí irá", 450, 820); g.fillText("nuestra foto", 450, 910);
+  return c.toDataURL("image/jpeg", .85);
+}
+
+function abrirPuzzle(n, d) {
+  pzFoco = document.activeElement;
+  pz.hidden = false; document.body.classList.add("con-puzzle");
+  document.getElementById("pz-titulo").textContent = d.rompecabezas.titulo || `Día ${n} ✨`;
+  document.getElementById("pz-nota").textContent = `Leer nota del Día ${n} 💌`;
+  pzTab.innerHTML = ""; pzBandeja.innerHTML = '<span class="pz-carga">Cargando…</span>'; pzFin.hidden = true;
+  const gen = ++pzGen;
+  const img = new Image();
+  img.onload = () => gen === pzGen && armarPuzzle(n, d, img.src, img.naturalWidth / img.naturalHeight, ganados.has(n));
+  img.onerror = () => gen === pzGen && armarPuzzle(n, d, fotoProvisoria(), 3 / 4, ganados.has(n));
+  img.src = d.rompecabezas.src;
+  document.getElementById("pz-x").focus({ preventScroll: true });
+}
+function cerrarPuzzle() {
+  pzGen++; pz.hidden = true; document.body.classList.remove("con-puzzle");
+  document.querySelectorAll(".pz-clon, .confeti, .mini-corazon").forEach(e => e.remove());
+  if (pzFoco) pzFoco.focus();
+}
+document.getElementById("pz-x").addEventListener("click", cerrarPuzzle);
+document.getElementById("pz-nota").addEventListener("click", () => pzst && mostrar(pzst.n));
+document.getElementById("pz-otra").addEventListener("click", () => pzst && armarPuzzle(pzst.n, pzst.d, pzst.src, pzst.ar, false));
+pzPista.addEventListener("click", () => {
+  const gen = pzGen;
+  pzTab.classList.add("pista"); pzPista.disabled = true;
+  setTimeout(() => { if (gen !== pzGen) return; pzTab.classList.remove("pista"); pzPista.disabled = false; }, 2000);
+});
+
+function armarPuzzle(n, d, src, ar, yaGanado) {
+  const gen = ++pzGen;
+  const cols = ar >= 1 ? 4 : 3, rows = ar >= 1 ? 3 : 4, total = cols * rows;
+  pzst = { n, d, src, ar, cols, rows, total, puestas: 0, sel: null, gen };
+  pz.style.setProperty("--ar", ar); pz.style.setProperty("--cols", cols); pz.style.setProperty("--rows", rows);
+  pz.style.setProperty("--car", ar * rows / cols); pz.style.setProperty("--foto", `url("${src}")`);
+  pzTab.innerHTML = ""; pzBandeja.innerHTML = ""; pzFin.hidden = true;
+  pzTab.classList.remove("pista", "eligiendo"); pzMarco.classList.remove("completo");
+  pzPista.disabled = false; pzPista.hidden = false;
+  pzst.casillas = Array.from({ length: total }, (_, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pz-casilla";
+    b.setAttribute("aria-label", `Casilla fila ${Math.floor(i / cols) + 1}, columna ${i % cols + 1}`);
+    b.addEventListener("click", () => { if (pzst.sel && !b.classList.contains("puesta")) intentarPieza(pzst.sel, i); });
+    pzTab.appendChild(b);
+    return b;
+  });
+  if (yaGanado) {
+    pzst.casillas.forEach((c, i) => { recorte(c, i); c.classList.add("puesta"); });
+    pzst.puestas = total; ganarPuzzle(false); return;
+  }
+  let orden;
+  do { orden = [...Array(total).keys()].sort(() => Math.random() - .5); } while (orden.every((v, i) => v === i));
+  orden.forEach((i, k) => {
+    const p = document.createElement("div");
+    p.className = "pz-pieza"; p.dataset.i = i; p.tabIndex = 0; p.setAttribute("role", "button");
+    p.setAttribute("aria-label", `Pieza ${k + 1}`);
+    recorte(p, i);
+    p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegirPieza(p); } });
+    p.addEventListener("pointerdown", e => arrastrar(e, p));
+    p.addEventListener("contextmenu", e => e.preventDefault());
+    pzBandeja.appendChild(p);
+  });
+  contarPuzzle();
+}
+function recorte(el, i) {
+  const { cols, rows } = pzst, c = i % cols, r = Math.floor(i / cols);
+  el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+  el.style.backgroundPosition = `${c / (cols - 1) * 100}% ${r / (rows - 1) * 100}%`;
+}
+function contarPuzzle() {
+  pzInfo.textContent = pzst.puestas === pzst.total ? "¡Lo armaste! ✨" : `${pzst.puestas} de ${pzst.total} piezas`;
+}
+function elegirPieza(p) {
+  if (pzst.sel) pzst.sel.classList.remove("elegida");
+  pzst.sel = pzst.sel === p ? null : p;
+  if (pzst.sel) pzst.sel.classList.add("elegida");
+  pzTab.classList.toggle("eligiendo", !!pzst.sel);
+}
+function sacudir(el) { el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); setTimeout(() => el.classList.remove("no"), 450); }
+function clonPieza(p, x, y, w, h) {
+  const c = document.createElement("div");
+  c.className = "pz-clon";
+  c.style.cssText += `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url("${pzst.src}");background-size:${p.style.backgroundSize};background-position:${p.style.backgroundPosition};`;
+  document.body.appendChild(c);
+  return c;
+}
+function intentarPieza(p, i) {
+  if (+p.dataset.i === i) { colocarPieza(p, i); return true; }
+  sacudir(p); sacudir(pzst.casillas[i]);
+  return false;
+}
+function colocarPieza(p, i, clon) {
+  const casilla = pzst.casillas[i], gen = pzst.gen;
+  if (!clon) { const r = p.getBoundingClientRect(); clon = clonPieza(p, r.left, r.top, r.width, r.height); }
+  if (pzst.sel === p) elegirPieza(p);
+  p.remove();
+  const r = casilla.getBoundingClientRect();
+  requestAnimationFrame(() => {
+    clon.style.transition = quieto ? "none" : "left .22s ease-out, top .22s ease-out, width .22s ease-out, height .22s ease-out";
+    Object.assign(clon.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  });
+  pzst.puestas++;
+  setTimeout(() => {
+    clon.remove();
+    if (gen !== pzGen) return;
+    recorte(casilla, i); casilla.classList.add("puesta", "destello");
+    casilla.setAttribute("aria-label", casilla.getAttribute("aria-label") + ", pieza puesta");
+    setTimeout(() => casilla.classList.remove("destello"), 950);
+    miniCorazones(casilla);
+    contarPuzzle();
+    if (pzst.puestas === pzst.total) setTimeout(() => gen === pzGen && ganarPuzzle(true), 450);
+  }, quieto ? 0 : 240);
+}
+function casillaEn(x, y) {
+  const r = pzTab.getBoundingClientRect();
+  if (x < r.left || x > r.right || y < r.top || y > r.bottom) return -1;
+  const c = Math.min(pzst.cols - 1, Math.floor((x - r.left) / r.width * pzst.cols));
+  const f = Math.min(pzst.rows - 1, Math.floor((y - r.top) / r.height * pzst.rows));
+  return f * pzst.cols + c;
+}
+function arrastrar(e, p) {
+  if (e.button > 0) return;
+  const x0 = e.clientX, y0 = e.clientY;
+  let clon = null, w = 0, h = 0;
+  const lugar = (x, y) => { clon.style.left = (x - w / 2) + "px"; clon.style.top = (y - h * .7) + "px"; };
+  const mover = ev => {
+    if (!clon) {
+      if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
+      const cr = pzst.casillas[0].getBoundingClientRect(); w = cr.width; h = cr.height;
+      if (pzst.sel) { pzst.sel.classList.remove("elegida"); pzst.sel = null; pzTab.classList.remove("eligiendo"); }
+      clon = clonPieza(p, 0, 0, w, h); p.classList.add("arrastrando");
+      try { p.setPointerCapture(ev.pointerId); } catch (err) {}
+    }
+    ev.preventDefault();
+    lugar(ev.clientX, ev.clientY);
+  };
+  const fin = ev => {
+    p.removeEventListener("pointermove", mover); p.removeEventListener("pointerup", fin); p.removeEventListener("pointercancel", fin);
+    if (!clon) { if (ev.type === "pointerup") elegirPieza(p); return; }
+    p.classList.remove("arrastrando");
+    const i = ev.type === "pointerup" ? casillaEn(ev.clientX, ev.clientY - h * .2) : -1;
+    if (i === +p.dataset.i && !pzst.casillas[i].classList.contains("puesta")) { colocarPieza(p, i, clon); return; }
+    if (i !== -1) { sacudir(pzst.casillas[i]); sacudir(p); }
+    const r = p.getBoundingClientRect();
+    clon.style.transition = "left .25s ease-in, top .25s ease-in, width .25s ease-in, height .25s ease-in, opacity .25s";
+    Object.assign(clon.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", opacity: ".2" });
+    const c = clon; setTimeout(() => c.remove(), 260);
+  };
+  p.addEventListener("pointermove", mover); p.addEventListener("pointerup", fin); p.addEventListener("pointercancel", fin);
+}
+function miniCorazones(el) {
+  if (quieto) return;
+  const r = el.getBoundingClientRect();
+  for (let k = 0; k < 3; k++) {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "mini-corazon");
+    s.innerHTML = '<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.4.8-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>';
+    s.style.left = (r.left + r.width * (.3 + k * .2) - 8) + "px"; s.style.top = (r.top + r.height * .35) + "px";
+    s.style.setProperty("--dx", (k - 1) * 14 + "px"); s.style.setProperty("--rot", (k - 1) * 20 + "deg");
+    s.style.animationDelay = k * 90 + "ms";
+    if (k === 1) s.style.fill = "#e8bf63";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+function ganarPuzzle(primeraVez) {
+  const { n, gen } = pzst;
+  ganados.add(n); try { localStorage.setItem("adviento-juegos", JSON.stringify([...ganados])); } catch (err) {}
+  pzMarco.classList.add("completo"); pzPista.hidden = true; pzBandeja.innerHTML = "";
+  contarPuzzle();
+  const fin = () => { if (gen !== pzGen) return; pzFin.hidden = false; document.getElementById("pz-nota").focus({ preventScroll: true }); };
+  if (primeraVez) { confeti(); setTimeout(fin, 2000); } else fin();
+}
+function confeti() {
+  if (quieto) return;
+  const formas = ["❤", "♥", "★", "✦", "❤", "★"], colores = ["#e8bf63", "#f4c3c8", "#c8243a", "#fff5ec", "#f6dc9a"];
+  for (let k = 0; k < 90; k++) {
+    const s = document.createElement("span");
+    s.className = "confeti"; s.textContent = formas[k % formas.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (12 + Math.random() * 14) + "px";
+    s.style.color = colores[Math.floor(Math.random() * colores.length)];
+    s.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    s.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    const dur = 2.6 + Math.random() * 2.2, del = Math.random() * 1.4;
+    s.style.animationDuration = dur + "s"; s.style.animationDelay = del + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), (dur + del) * 1000 + 100);
+  }
+}
+
 function cerrar() { if (!recuerdo.hidden) cerrarRecuerdo(); velo.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
 document.getElementById("cerrar").addEventListener("click", cerrar);
 velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar();
+  if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar(); else if (!pz.hidden) cerrarPuzzle();
 });
 window.addEventListener("hashchange", () => location.reload());
 
@@ -629,7 +993,14 @@ function dibujar() {
   cx.clearRect(0, 0, W, H);
   for (const p of parts) {
     cx.globalAlpha = p.a;
-    if (p.c) { cx.fillStyle = "#f4c3c8"; corazon(p.x, p.y, p.r * 4); }
+    if (p.c && document.body.classList.contains("con-puzzle")) {
+      // brillo dorado de 4 puntas que titila
+      const s = p.r * 3.2 * (.6 + .4 * Math.abs(Math.sin(p.o * 3)));
+      cx.fillStyle = "#e8bf63"; cx.beginPath();
+      cx.moveTo(p.x, p.y - s); cx.quadraticCurveTo(p.x, p.y, p.x + s, p.y); cx.quadraticCurveTo(p.x, p.y, p.x, p.y + s);
+      cx.quadraticCurveTo(p.x, p.y, p.x - s, p.y); cx.quadraticCurveTo(p.x, p.y, p.x, p.y - s); cx.fill();
+    }
+    else if (p.c) { cx.fillStyle = "#f4c3c8"; corazon(p.x, p.y, p.r * 4); }
     else { cx.fillStyle = "#fff5ec"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
   }
   cx.globalAlpha = 1;
