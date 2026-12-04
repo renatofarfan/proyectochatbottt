@@ -387,10 +387,70 @@ body.con-puzzle #nieve { z-index: 19; }
 .pz-carga { color: var(--tenue); font-family: var(--f-display); font-style: italic; }
 .mini-corazon { position: fixed; z-index: 19; pointer-events: none; width: 16px; fill: var(--rosa); filter: drop-shadow(0 0 4px rgba(244,195,200,.8)); animation: sube 1s ease-out forwards; }
 @keyframes sube { to { transform: translate(var(--dx), -46px) scale(.6) rotate(var(--rot)); opacity: 0; } }
-.confeti { position: fixed; top: -30px; z-index: 19; pointer-events: none; line-height: 1; animation: cae linear forwards; }
+.pz-confeti { position: fixed; top: -30px; z-index: 19; pointer-events: none; line-height: 1; animation: cae linear forwards; }
 @keyframes cae { to { transform: translate(var(--dx), calc(100vh + 60px)) rotate(var(--rot)); } }
 
+/* Laberinto del día 3: ella (una mitad de la foto) recorre el laberinto hasta llegar a él (la otra mitad) */
+.juego.laberinto { padding: .9rem .35rem 1rem; }
+.lab-marco { width: min(360px, 100%); }
+.lab-canvas {
+  display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; touch-action: none; cursor: pointer;
+  background: var(--crema); box-shadow: 0 0 0 2px var(--oro), 0 0 18px rgba(232,191,99,.45), 0 8px 20px rgba(60,0,12,.25);
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.lab-pad { display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(2, 48px); gap: 6px; }
+.lab-pad button {
+  border: 0; border-radius: 12px; cursor: pointer; color: var(--oro); display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, var(--rojo), var(--carmesi) 70%);
+  box-shadow: inset 0 0 0 1.5px var(--oro), 0 3px 0 #6a0c1a;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.lab-pad button:active, .lab-pad button.on { transform: translateY(2px); box-shadow: inset 0 0 0 1.5px var(--oro), 0 1px 0 #6a0c1a; }
+.lab-pad button:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.lab-pad svg { width: 22px; fill: currentColor; pointer-events: none; }
+.lab-pad .arriba { grid-column: 2; grid-row: 1; }
+.lab-pad .izquierda { grid-column: 1; grid-row: 2; }
+.lab-pad .abajo { grid-column: 2; grid-row: 2; }
+.lab-pad .derecha { grid-column: 3; grid-row: 2; }
+@media (hover: hover) and (pointer: fine) { .lab-pad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 38px); } }
+.lab-acciones { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: center; align-items: center; }
+.lab-acciones .cerrar { padding: .55rem 1.3rem; }
+
+/* Carta navideña que aparece al ganar el laberinto */
+.navidad {
+  position: fixed; inset: 0; z-index: 32; display: grid; place-items: center; padding: 16px;
+  background: rgba(35, 2, 8, .82); backdrop-filter: blur(4px);
+}
+.carta-navidad {
+  position: relative; width: min(520px, 100%); max-height: 100%; overflow: auto; padding: 9px; border-radius: 10px;
+  background: repeating-linear-gradient(-45deg, var(--rojo) 0 12px, var(--crema) 12px 24px);
+  box-shadow: 0 25px 60px rgba(0,0,0,.55), 0 0 40px rgba(232,191,99,.25);
+  animation: sale .6s cubic-bezier(.2,.9,.3,1.15);
+}
+.nav-papel {
+  position: relative; display: grid; gap: 1rem; border-radius: 5px;
+  padding: 2.6rem clamp(1rem, 5vw, 2.2rem) 1.4rem;
+  background:
+    radial-gradient(circle at 0 0, rgba(244,195,200,.55), transparent 30%),
+    radial-gradient(circle at 100% 100%, rgba(244,195,200,.55), transparent 30%),
+    radial-gradient(rgba(232,191,99,.28) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    var(--crema);
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--oro), inset 0 0 0 6px var(--crema), inset 0 0 0 7px rgba(232,191,99,.6);
+}
+.acebo { position: absolute; top: 8px; width: 70px; pointer-events: none; }
+.acebo.izq { left: 8px; }
+.acebo.der { right: 8px; transform: scaleX(-1); }
+.nav-tit { margin: 0; text-align: center; font-family: var(--f-mano); font-weight: 700; font-size: clamp(2rem, 7.5vw, 2.5rem); line-height: 1.1; color: var(--carmesi); }
+.navidad .polaroid { width: auto; max-width: 86%; margin: .2rem 0 .5rem; }
+.navidad .polaroid img { display: block; width: auto; height: auto; max-width: 100%; max-height: 40vh; aspect-ratio: auto; object-fit: contain; }
+.navidad .polaroid .sinfoto { width: min(260px, 60vw); aspect-ratio: 4 / 3; height: auto; }
+.navidad .polaroid figcaption { width: 0; min-width: 100%; }
+.carta-navidad .firma { font-family: var(--f-mano); font-size: 1.5rem; color: var(--carmesi); text-align: right; margin-top: -.5rem; }
+.confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
 @media (prefers-reduced-motion: reduce) {
+  .carta-navidad { animation: none; }
   .puerta .tapa { transition: none; }
   .puerta.hoy .tapa, .carta, .puerta.tiembla .tapa, .vale.premio { animation: none; }
   .ficha span { transition: none; }
@@ -431,6 +491,7 @@ body.con-puzzle #nieve { z-index: 19; }
       <p class="saludo" id="c-saludo"></p>
       <div class="cuerpo" id="c-texto"></div>
       <div class="juego" id="c-juego" hidden></div>
+      <div class="juego laberinto" id="c-lab" hidden></div>
       <div class="vale" id="c-vale" hidden></div>
       <p class="despedida" id="c-despedida"></p>
       <span class="firma" id="c-firma"></span>
@@ -463,6 +524,20 @@ body.con-puzzle #nieve { z-index: 19; }
     <div class="pz-fin" id="pz-fin" hidden>
       <button class="pz-nota" id="pz-nota" type="button"></button>
       <button class="pz-otra" id="pz-otra" type="button">Armarlo otra vez</button>
+    </div>
+  </div>
+</div>
+
+<div class="navidad" id="navidad" hidden>
+  <div class="carta-navidad" role="dialog" aria-modal="true" aria-labelledby="n-tit">
+    <div class="nav-papel">
+      <span class="acebo izq"><svg viewBox="0 0 70 46" aria-hidden="true"><path fill="#e8bf63" d="M4 24c4-2 6-6 6-10 4 2 8 1 10-2 1 4 5 6 9 6-2 3-2 7 0 10-4 0-7 2-8 6-2-3-6-4-10-3 1-4-1-8-5-9 0 0-1 2-2 2z"/><path fill="#c99a3f" d="M66 16c-4 1-7 4-8 8-3-2-8-2-10 1-1-4-5-6-9-5 2-3 2-7 0-10 4 0 7-2 8-6 2 3 6 4 10 3-1 4 2 7 6 8 1 0 2 1 3 1z"/><circle cx="34" cy="29" r="5" fill="#c8243a"/><circle cx="42" cy="33" r="4.5" fill="#9e1428"/><circle cx="36" cy="38" r="4" fill="#e0384f"/><circle cx="32.5" cy="27.5" r="1.4" fill="#fff" opacity=".6"/></svg></span><span class="acebo der"><svg viewBox="0 0 70 46" aria-hidden="true"><path fill="#e8bf63" d="M4 24c4-2 6-6 6-10 4 2 8 1 10-2 1 4 5 6 9 6-2 3-2 7 0 10-4 0-7 2-8 6-2-3-6-4-10-3 1-4-1-8-5-9 0 0-1 2-2 2z"/><path fill="#c99a3f" d="M66 16c-4 1-7 4-8 8-3-2-8-2-10 1-1-4-5-6-9-5 2-3 2-7 0-10 4 0 7-2 8-6 2 3 6 4 10 3-1 4 2 7 6 8 1 0 2 1 3 1z"/><circle cx="34" cy="29" r="5" fill="#c8243a"/><circle cx="42" cy="33" r="4.5" fill="#9e1428"/><circle cx="36" cy="38" r="4" fill="#e0384f"/><circle cx="32.5" cy="27.5" r="1.4" fill="#fff" opacity=".6"/></svg></span>
+      <p class="nav-tit" id="n-tit"></p>
+      <figure class="polaroid"><div id="n-foto"></div><figcaption id="n-pie"></figcaption></figure>
+      <div class="cuerpo" id="n-texto"></div>
+      <p class="despedida" id="n-despedida"></p>
+      <span class="firma" id="n-firma"></span>
+      <button class="cerrar" id="n-cerrar" type="button">Cerrar</button>
     </div>
   </div>
 </div>
@@ -523,7 +598,29 @@ Para celebrar jugaremos a algo: tendrás que encontrar las parejas de las fotos,
     vale: "Vale por una cita de cumplemes\n(tú eliges dónde)",   // aparece al ganar el juego
     despedida: "Te amo, mi Tefifi",
   },
-  /* 3 */ { titulo: "Nuestro primer beso", texto: "Un día 3 nos dimos nuestro primer beso, y todavía me acuerdo de todo.\nEscribe aquí dónde fue y qué sentiste.\n\nHoy te debo uno igual de bueno.", vale: "Vale por un beso\nde esos que no se olvidan" },
+  /* 3 */ {
+    titulo: "Encuéntrame",
+    saludo: "Hola, mi amor:",
+    texto: `Hoy tienes que venir a buscarme. Recorre el laberinto hasta llegar a mí, y cuando volvamos a estar juntitos te espera una carta.`,
+    // Laberinto: ella es una mitad de la foto y él la otra, esperándola al final.
+    laberinto: {
+      titulo: "Llega hasta mí",
+      foto: "fotos/dia3.jpg",
+      ella: "izquierda",   // en qué mitad de la foto sale ella: "izquierda" o "derecha"
+      zoom: 1.05,          // más alto = avatares más cerca de la cara
+      caras: { ella: [0.25, 0.34], yo: [0.71, 0.34] },   // centro de cada cara en la foto (x, y de 0 a 1)
+      carta: {
+        titulo: "Llegaste hasta mí",
+        pie: "3 de junio",
+        texto: `La vez que probé el cielo… ¿cómo olvidar ese día tan maravilloso? Ahí yo tenía unas ganas de darte besos que ni te imaginas. El 3 de junio, cómo olvidar esa fecha; fue un momento tan especial para mí que lo recordaré a detalle toda mi vida.
+
+Pensar que en el Jardín Japonés iba a lanzarme, pero no se me dio, jeje, y las pobres flores que te di ya estaban todas ahogadas… pero todo salió muchísimo mejor de lo que planeaba.
+
+Ese día recién entendí lo que se siente encontrar el lugar exacto donde uno quiere quedarse. No fue perfecto por el plan, sino porque eras tú, con tu sonrisa y esa forma tan tuya de hacer que todo valga la pena. Desde ese instante supe que contigo quería escribir la historia más linda de mi vida. Desde ese día, e incluso antes, ya supe y sabía que quería que fueras la mujer de mi vida.`,
+        despedida: "Te amo",
+      },
+    },
+  },
   /* 4 */ {
     // Rompecabezas de 12 piezas con la foto de los dos; al armarlo aparece el botón para leer la carta.
     rompecabezas: { src: "fotos/dia4.jpg" },
@@ -654,11 +751,15 @@ function mostrar(n) {
   const j = document.getElementById("c-juego");
   j.hidden = !d.juego;
   if (d.juego) memorice(j, n, d, v);
+  const L = document.getElementById("c-lab");
+  L.hidden = !d.laberinto;
+  if (lab) { lab.activo = false; lab.sostenida = null; }
   document.getElementById("c-firma").textContent = FIRMA;
   ultimoFoco = document.activeElement;
   velo.hidden = false;
   document.getElementById("cerrar").focus();
   document.querySelector(".carta").scrollTop = 0;
+  if (d.laberinto) iniciarLaberinto(L, n, d.laberinto);
 }
 /* Memorice: encuentra las parejas; con fotos, cada pareja abre su recuerdo; al ganar aparece el vale */
 let ganados = new Set();
@@ -787,7 +888,7 @@ function abrirPuzzle(n, d) {
 }
 function cerrarPuzzle() {
   pzGen++; pz.hidden = true; document.body.classList.remove("con-puzzle");
-  document.querySelectorAll(".pz-clon, .confeti, .mini-corazon").forEach(e => e.remove());
+  document.querySelectorAll(".pz-clon, .pz-confeti, .mini-corazon").forEach(e => e.remove());
   if (pzFoco) pzFoco.focus();
 }
 document.getElementById("pz-x").addEventListener("click", cerrarPuzzle);
@@ -941,14 +1042,14 @@ function ganarPuzzle(primeraVez) {
   pzMarco.classList.add("completo"); pzPista.hidden = true; pzBandeja.innerHTML = "";
   contarPuzzle();
   const fin = () => { if (gen !== pzGen) return; pzFin.hidden = false; document.getElementById("pz-nota").focus({ preventScroll: true }); };
-  if (primeraVez) { confeti(); setTimeout(fin, 2000); } else fin();
+  if (primeraVez) { confetiPuzzle(); setTimeout(fin, 2000); } else fin();
 }
-function confeti() {
+function confetiPuzzle() {
   if (quieto) return;
   const formas = ["❤", "♥", "★", "✦", "❤", "★"], colores = ["#e8bf63", "#f4c3c8", "#c8243a", "#fff5ec", "#f6dc9a"];
   for (let k = 0; k < 90; k++) {
     const s = document.createElement("span");
-    s.className = "confeti"; s.textContent = formas[k % formas.length];
+    s.className = "pz-confeti"; s.textContent = formas[k % formas.length];
     s.style.left = Math.random() * 100 + "vw";
     s.style.fontSize = (12 + Math.random() * 14) + "px";
     s.style.color = colores[Math.floor(Math.random() * colores.length)];
@@ -961,12 +1062,17 @@ function confeti() {
   }
 }
 
-function cerrar() { if (!recuerdo.hidden) cerrarRecuerdo(); velo.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
+function cerrar() {
+  if (!recuerdo.hidden) cerrarRecuerdo();
+  navidad.hidden = true;
+  if (lab) { lab.activo = false; lab.sostenida = null; }
+  velo.hidden = true; if (ultimoFoco) ultimoFoco.focus();
+}
 document.getElementById("cerrar").addEventListener("click", cerrar);
 velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar(); else if (!pz.hidden) cerrarPuzzle();
+  if (!navidad.hidden) cerrarNavidad(); else if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar(); else if (!pz.hidden) cerrarPuzzle();
 });
 window.addEventListener("hashchange", () => location.reload());
 
@@ -1029,6 +1135,396 @@ function chispas(el) {
     requestAnimationFrame(() => { s.style.transform = `translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d}px) scale(.3)`; s.style.opacity = "0"; });
     setTimeout(() => s.remove(), 750);
   }
+}
+
+/* ================================================================
+   Laberinto (día 3): ella lleva su mitad de la foto hasta la de él.
+   Flechas/WASD en el computador; en el celular, deslizar el dedo (avanza por el pasillo),
+   tocar hacia dónde ir, o mantener apretados los botones.
+   ================================================================ */
+const LAB_N = 8;          // 8×8 casillas: media-fácil, se termina en menos de un minuto
+const LAB_MS = 105;       // milisegundos por casilla
+const BIT = { arriba: 1, derecha: 2, abajo: 4, izquierda: 8 };
+const DXY = { arriba: [0, -1], derecha: [1, 0], abajo: [0, 1], izquierda: [-1, 0] };
+const OPUESTO = { arriba: "abajo", abajo: "arriba", izquierda: "derecha", derecha: "izquierda" };
+const DIRS = Object.keys(BIT);
+const navidad = document.getElementById("navidad");
+let lab = null;
+
+function trazoCorazon(g, x, y, s) {   // corazón de ancho y alto s, con la punta de arriba en (x, y)
+  g.beginPath(); g.moveTo(x, y + s * .3);
+  g.bezierCurveTo(x, y, x - s * .5, y, x - s * .5, y + s * .3);
+  g.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s);
+  g.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3);
+  g.bezierCurveTo(x + s * .5, y, x, y, x, y + s * .3); g.closePath();
+}
+function trazoEstrella(g, x, y, r) {   // destello de 4 puntas
+  g.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? r * .32 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+  g.closePath();
+}
+
+function tallar(N) {
+  const open = new Uint8Array(N * N), vis = new Uint8Array(N * N), pila = [0]; vis[0] = 1;
+  const vecino = (c, d) => { const x = c % N + DXY[d][0], y = (c / N | 0) + DXY[d][1]; return x >= 0 && y >= 0 && x < N && y < N ? y * N + x : -1; };
+  while (pila.length) {
+    const c = pila[pila.length - 1];
+    const ops = DIRS.filter(d => { const v = vecino(c, d); return v >= 0 && !vis[v]; });
+    if (!ops.length) { pila.pop(); continue; }
+    const d = ops[Math.random() * ops.length | 0], v = vecino(c, d);
+    open[c] |= BIT[d]; open[v] |= BIT[OPUESTO[d]]; vis[v] = 1; pila.push(v);
+  }
+  // Algunos atajos: el laberinto queda con caminos alternativos y se recorre más fluido
+  for (let k = 0; k < Math.round(N * N * .07); k++) {
+    const c = (1 + Math.random() * (N - 2) | 0) * N + (1 + Math.random() * (N - 2) | 0), d = DIRS[Math.random() * 4 | 0], v = vecino(c, d);
+    open[c] |= BIT[d]; open[v] |= BIT[OPUESTO[d]];
+  }
+  return open;
+}
+function largoCamino(open, N) {
+  const dist = new Int16Array(N * N).fill(-1), q = [0]; dist[0] = 0;
+  for (let i = 0; i < q.length; i++) {
+    const c = q[i], x = c % N, y = c / N | 0;
+    for (const d of DIRS) if (open[c] & BIT[d]) { const v = (y + DXY[d][1]) * N + x + DXY[d][0]; if (dist[v] < 0) { dist[v] = dist[c] + 1; q.push(v); } }
+  }
+  return dist[N * N - 1];
+}
+function generarLaberinto(N) {
+  // Prueba varios y se queda con el de camino más parecido a la meta (ni muy corto ni eterno)
+  const meta = Math.round(N * 3);
+  let mejor = null, dif = Infinity;
+  for (let k = 0; k < 24 && dif > 2; k++) {
+    const o = tallar(N), x = Math.abs(largoCamino(o, N) - meta);
+    if (x < dif) { dif = x; mejor = o; }
+  }
+  return mejor;
+}
+
+const fotosLab = {};
+function cargarFoto(src) {
+  return fotosLab[src] ??= new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+}
+function circulo(dibujar) {
+  const S = 256, c = document.createElement("canvas"); c.width = c.height = S;
+  const g = c.getContext("2d"); g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, 7); g.clip(); dibujar(g, S); return c;
+}
+function avatarRespaldo(letra) {
+  return circulo((g, S) => {
+    const gr = g.createRadialGradient(S * .4, S * .35, 10, S / 2, S / 2, S / 2);
+    gr.addColorStop(0, "#f4c3c8"); gr.addColorStop(1, "#c8243a"); g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    if (letra) { g.fillStyle = "#fff5ec"; g.font = "italic 700 130px 'Playfair Display', Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(letra, S / 2, S / 2 + 8); }
+    else { g.fillStyle = "#fff5ec"; trazoCorazon(g, S / 2, S * .27, S * .5); g.fill(); }
+  });
+}
+function recortarFoto(img, cfg) {
+  // Corta la foto por la mitad: una mitad para ella y la otra para él, en círculo y centrado en la cara.
+  const W = img.naturalWidth, H = img.naturalHeight, z = cfg.zoom || 1;
+  const izq = (cfg.ella || "izquierda") === "izquierda", alto = cfg.cara ?? .4, caras = cfg.caras || {};
+  const ce = caras.ella || [izq ? .25 : .75, alto], cy = caras.yo || [izq ? .75 : .25, alto];
+  const parte = (x, y, s) => circulo((g, S) => {
+    const sx = Math.max(0, Math.min(W - s, x * W - s / 2)), sy = Math.max(0, Math.min(H - s, y * H - s / 2));
+    g.drawImage(img, sx, sy, s, s, 0, 0, S, S);
+  });
+  const lado = Math.min(W / 2, H) / z;
+  return { ella: parte(ce[0], ce[1], lado), yo: parte(cy[0], cy[1], lado), juntos: parte((ce[0] + cy[0]) / 2, (ce[1] + cy[1]) / 2, Math.min(W, H) / z) };
+}
+function spriteCorazon(color) {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"); g.shadowColor = color; g.shadowBlur = 12; g.fillStyle = color;
+  trazoCorazon(g, 32, 16, 32); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(25, 24, 4, 2.6, -.6, 0, 7); g.fill();
+  return c;
+}
+let SPRITES = null;
+
+function iniciarLaberinto(cont, n, cfg) {
+  if (lab && lab.raf) cancelAnimationFrame(lab.raf);
+  const N = cfg.tamano || LAB_N;
+  const tactil = matchMedia("(pointer: coarse)").matches;
+  cont.innerHTML = "";
+  const h = document.createElement("p"); h.className = "juego-titulo"; h.textContent = cfg.titulo || "Llega hasta mí";
+  const info = document.createElement("p"); info.className = "juego-info";
+  info.textContent = tactil ? "Desliza el dedo o usa las flechas" : "Muévete con las flechas del teclado";
+  const marco = document.createElement("div"); marco.className = "lab-marco";
+  const cv = document.createElement("canvas"); cv.className = "lab-canvas";
+  cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Laberinto: lleva tu foto hasta la mía");
+  marco.appendChild(cv);
+  const pad = document.createElement("div"); pad.className = "lab-pad";
+  const flecha = { arriba: "M12 5l8 10H4z", abajo: "M12 19L4 9h16z", izquierda: "M5 12l10-8v16z", derecha: "M19 12L9 20V4z" };
+  for (const d of ["arriba", "izquierda", "abajo", "derecha"]) {
+    const b = document.createElement("button"); b.type = "button"; b.className = d;
+    b.setAttribute("aria-label", d[0].toUpperCase() + d.slice(1));
+    b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${flecha[d]}"/></svg>`;
+    const soltar = () => { b.classList.remove("on"); if (lab && lab.sostenida === d) lab.sostenida = null; };
+    b.addEventListener("pointerdown", e => {
+      e.preventDefault(); if (!labJugable()) return;
+      b.classList.add("on"); pedir(d); sostener(d);
+      try { b.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    b.addEventListener("pointerup", soltar); b.addEventListener("pointercancel", soltar); b.addEventListener("lostpointercapture", soltar);
+    b.addEventListener("click", e => { if (e.detail === 0 && labJugable()) pedir(d); });   // teclado (Enter/Espacio)
+    b.addEventListener("contextmenu", e => e.preventDefault());
+    pad.appendChild(b);
+  }
+  const acciones = document.createElement("div"); acciones.className = "lab-acciones";
+  const leer = document.createElement("button"); leer.type = "button"; leer.className = "cerrar"; leer.textContent = "Leer mi carta";
+  leer.hidden = !ganados.has(n);
+  const otra = document.createElement("button"); otra.type = "button"; otra.className = "juego-otra"; otra.textContent = "Otro laberinto";
+  leer.addEventListener("click", () => abrirNavidad(cfg));
+  otra.addEventListener("click", () => iniciarLaberinto(cont, n, cfg));
+  acciones.append(leer, otra);
+  cont.append(h, info, marco, pad, acciones);
+
+  SPRITES ??= [spriteCorazon("#e0384f"), spriteCorazon("#f48a9b"), spriteCorazon("#e8bf63")];
+  lab = {
+    n, cfg, N, open: generarLaberinto(N), cv, g: cv.getContext("2d"), info, leer, pad,
+    x: 0, y: 0, mov: null, cola: [], desliza: false, sostenida: null, toque: null,
+    rastro: new Map(), ganado: false, fin: 0, activo: true, raf: 0,
+    av: { ella: avatarRespaldo("T"), yo: avatarRespaldo("N"), juntos: avatarRespaldo("") },
+    ellaIzq: (cfg.ella || "izquierda") === "izquierda",
+  };
+  const este = lab;
+  cargarFoto(cfg.foto).then(img => { if (img && lab === este) este.av = recortarFoto(img, cfg); });
+
+  // Deslizar el dedo: avanza por el pasillo hasta el próximo cruce. Tocar: va hacia donde tocaste.
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); lab.toque = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (err) {} });
+  cv.addEventListener("pointerup", e => {
+    const tq = lab.toque; lab.toque = null;
+    if (!tq || !labJugable()) return;
+    let dx = e.clientX - tq.x, dy = e.clientY - tq.y;
+    if (Math.hypot(dx, dy) < 16) {   // toque: dirección desde ella hacia el dedo
+      const r = cv.getBoundingClientRect(), k = lab.w / r.width;
+      dx = (e.clientX - r.left) * k - centro(lab.x); dy = (e.clientY - r.top) * k - centro(lab.y);
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < lab.cel * .5) return;
+    }
+    pedir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "derecha" : "izquierda") : (dy > 0 ? "abajo" : "arriba"), true);
+  });
+  cv.addEventListener("pointercancel", () => lab.toque = null);
+
+  medirLab();
+  lab.raf = requestAnimationFrame(bucleLab);
+}
+function sostener(dir) { lab.sostenida = dir; lab.sostDesde = performance.now() + 240; }   // mantener apretado repite después de un momento
+function labJugable() { return lab && lab.activo && !lab.ganado && !velo.hidden && recuerdo.hidden && navidad.hidden; }
+function pedir(dir, deslizar) {
+  // Guarda hasta 3 movimientos pendientes, para que los toques rápidos no se pierdan
+  if (deslizar) lab.cola = [dir]; else if (lab.cola.length < 3) lab.cola.push(dir);
+  lab.desliza = !!deslizar;
+}
+const centro = (i) => lab.pad0 + (i + .5) * lab.cel;
+
+function medirLab() {
+  const w = lab.cv.clientWidth; if (!w) return;
+  const r = Math.min(devicePixelRatio || 1, 3);
+  lab.cv.width = lab.cv.height = Math.round(w * r);
+  lab.g.setTransform(lab.cv.width / w, 0, 0, lab.cv.width / w, 0, 0);
+  lab.w = w; lab.dpr = r; lab.pad0 = w * .035; lab.cel = (w - lab.pad0 * 2) / lab.N;
+  pintarFondoLab();
+}
+addEventListener("resize", () => { if (lab && lab.activo && !velo.hidden) medirLab(); });
+
+function pintarFondoLab() {
+  const { w, N, open, cel, pad0: p, dpr } = lab;
+  const f = document.createElement("canvas"); f.width = f.height = Math.round(w * dpr);
+  const g = f.getContext("2d"); g.scale(dpr, dpr);
+  const gr = g.createLinearGradient(0, 0, w, w); gr.addColorStop(0, "#fff8f0"); gr.addColorStop(1, "#fbe0da");
+  g.fillStyle = gr; g.fillRect(0, 0, w, w);
+  // Corazones y estrellitas sutiles de fondo
+  let semilla = 11; const rnd = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 34; i++) {
+    const x = rnd() * w, y = rnd() * w, k = rnd(), t = rnd();
+    if (k < .5) { g.fillStyle = "rgba(200,36,58,.08)"; trazoCorazon(g, x, y, w * (.025 + t * .03)); }
+    else { g.fillStyle = "rgba(201,154,63,.32)"; trazoEstrella(g, x, y, w * (.008 + t * .012)); }
+    g.fill();
+  }
+  // Brillo suave en la salida y en la meta
+  for (const [i, col] of [[0, "rgba(232,191,99,.35)"], [N - 1, "rgba(244,138,155,.35)"]]) {
+    const c = p + (i + .5) * cel, rg = g.createRadialGradient(c, c, 0, c, c, cel * .9);
+    rg.addColorStop(0, col); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.fillRect(c - cel, c - cel, cel * 2, cel * 2);
+  }
+  // Paredes: rojo carmesí con un hilo dorado encima
+  g.beginPath();
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const o = open[y * N + x], X = p + x * cel, Y = p + y * cel;
+    if (!(o & 1)) { g.moveTo(X, Y); g.lineTo(X + cel, Y); }
+    if (!(o & 8)) { g.moveTo(X, Y); g.lineTo(X, Y + cel); }
+    if (y === N - 1) { g.moveTo(X, Y + cel); g.lineTo(X + cel, Y + cel); }
+    if (x === N - 1) { g.moveTo(X + cel, Y); g.lineTo(X + cel, Y + cel); }
+  }
+  g.lineCap = "round"; g.lineJoin = "round";
+  g.save(); g.shadowColor = "rgba(90,0,18,.35)"; g.shadowBlur = 4 * dpr; g.shadowOffsetY = 1.5 * dpr;
+  g.strokeStyle = "#a8182e"; g.lineWidth = cel * .15; g.stroke(); g.restore();
+  g.strokeStyle = "rgba(243,212,136,.95)"; g.lineWidth = Math.max(1, cel * .04); g.stroke();
+  lab.fondo = f;
+}
+
+function libres(x, y) { return DIRS.filter(d => lab.open[y * lab.N + x] & BIT[d]); }
+function pasoLab(dir) {
+  if (!(lab.open[lab.y * lab.N + lab.x] & BIT[dir])) return false;
+  const fx = lab.x, fy = lab.y, t0 = performance.now();
+  lab.x += DXY[dir][0]; lab.y += DXY[dir][1];
+  lab.mov = { fx, fy, t0, dir };
+  // La estela: un corazón en cada casilla que deja atrás y otro entre medio
+  const marca = (x, y, t) => { const k = x + "," + y; if (!lab.rastro.has(k)) lab.rastro.set(k, { x, y, t, c: lab.rastro.size % 3 === 2 ? 2 : lab.rastro.size % 2 }); };
+  marca(fx, fy, t0); marca((fx + lab.x) / 2, (fy + lab.y) / 2, t0 + LAB_MS * .6);
+  return true;
+}
+function avanzarLab() {
+  if (lab.ganado) return;
+  if (lab.mov) {
+    if (performance.now() - lab.mov.t0 < LAB_MS) return;
+    const vino = lab.mov.dir; lab.mov = null;
+    if (lab.x === lab.N - 1 && lab.y === lab.N - 1) { ganarLab(); return; }
+    if (!lab.cola.length && lab.desliza) {   // sigue el pasillo (también en las curvas) hasta un cruce o un callejón
+      const ops = libres(lab.x, lab.y).filter(d => d !== OPUESTO[vino]);
+      if (ops.length === 1 && pasoLab(ops[0])) return;
+      lab.desliza = false;
+    }
+  }
+  if (lab.cola.length) { if (!pasoLab(lab.cola.shift())) { lab.desliza = false; lab.cola = []; } return; }
+  if (lab.sostenida && performance.now() >= lab.sostDesde) pasoLab(lab.sostenida);
+}
+
+function bucleLab(t) {
+  if (!lab || !lab.activo || velo.hidden) { if (lab) lab.raf = 0; return; }
+  if (lab.cv.clientWidth && Math.abs(lab.cv.clientWidth - lab.w) > .5) medirLab();
+  avanzarLab(); dibujarLab(t);
+  lab.raf = requestAnimationFrame(bucleLab);
+}
+
+function dibujarAvatar(img, x, y, r, brillo) {
+  const g = lab.g;
+  g.save(); g.shadowColor = "rgba(255,214,120,.95)"; g.shadowBlur = brillo * lab.dpr;
+  g.fillStyle = "#e8bf63"; g.beginPath(); g.arc(x, y, r + Math.max(2, r * .13), 0, 7); g.fill(); g.restore();
+  g.drawImage(img, x - r, y - r, r * 2, r * 2);
+  g.strokeStyle = "rgba(255,248,230,.85)"; g.lineWidth = Math.max(1, r * .05); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+}
+const suave = (k) => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+
+function dibujarLab(t) {
+  const { g, w, cel, N } = lab;
+  if (!lab.fondo) return;
+  g.clearRect(0, 0, w, w);
+  g.drawImage(lab.fondo, 0, 0, w, w);
+  const ahora = performance.now();
+
+  // Estela de corazones luminosos
+  for (const c of lab.rastro.values()) {
+    const edad = ahora - c.t; if (edad < 0) continue;
+    const s = cel * .62 * Math.min(1, edad / 220) * (1 + .1 * Math.sin(t / 380 + c.x * 2.1 + c.y * 3.7));
+    g.globalAlpha = .72 + .28 * Math.sin(t / 520 + c.x + c.y * 1.7);
+    g.drawImage(SPRITES[c.c], centro(c.x) - s, centro(c.y) - s, s * 2, s * 2);
+  }
+  g.globalAlpha = 1;
+
+  // Posición de ella (deslizándose entre casillas)
+  let px = lab.x, py = lab.y;
+  if (lab.mov) { const k = suave(Math.min(1, (ahora - lab.mov.t0) / LAB_MS)); px = lab.mov.fx + (lab.x - lab.mov.fx) * k; py = lab.mov.fy + (lab.y - lab.mov.fy) * k; }
+  const gx = centro(N - 1), gy = centro(N - 1);
+  const fase = (t % 1150) / 1150, latido = 1 + .11 * Math.exp(-(((fase - .12) / .06) ** 2)) + .07 * Math.exp(-(((fase - .32) / .06) ** 2));
+
+  if (!lab.ganado) {
+    // Él esperando en la meta: latido y destellos girando alrededor
+    for (let i = 0; i < 5; i++) {
+      const a = t / 1400 + i * Math.PI * 2 / 5, R = cel * .72, tw = .5 + .5 * Math.sin(t / 260 + i * 2);
+      g.fillStyle = `rgba(232,191,99,${.35 + .6 * tw})`;
+      trazoEstrella(g, gx + Math.cos(a) * R, gy + Math.sin(a) * R, cel * (.1 + .08 * tw)); g.fill();
+    }
+    dibujarAvatar(lab.av.yo, gx, gy, cel * .45 * latido, 10 + 14 * (latido - 1) * 8);
+    dibujarAvatar(lab.av.ella, centro(px), centro(py), cel * .45, 9 + 3 * Math.sin(t / 300));
+    return;
+  }
+
+  // ¡Llegó! Las dos mitades van al centro, se juntan y aparece la foto completa
+  const k = Math.min(1, (ahora - lab.fin) / 1500);
+  g.fillStyle = `rgba(255,245,236,${.82 * suave(Math.min(1, k * 2))})`; g.fillRect(0, 0, w, w);
+  const k1 = suave(Math.min(1, k / .55)), k2 = suave(Math.max(0, (k - .5) / .5));
+  const r = cel * .45 + (w * .2 - cel * .45) * k1;
+  const sep = r * 1.05 * (1 - k2), cx = gx + (w / 2 - gx) * k1, cy = gy + (w / 2 - gy) * k1;
+  const lado = lab.ellaIzq ? -1 : 1;
+  if (k2 < 1) {
+    g.globalAlpha = 1 - k2;
+    dibujarAvatar(lab.av.yo, cx - lado * sep, cy, r, 16);
+    dibujarAvatar(lab.av.ella, cx + lado * sep, cy, r, 16);
+  }
+  if (k2 > 0) {
+    g.globalAlpha = k2;
+    const R = w * .25 * (k >= 1 ? latido * .97 + .03 : 1);
+    for (let i = 0; i < 8; i++) {
+      const a = t / 2000 + i * Math.PI / 4, tw = .5 + .5 * Math.sin(t / 300 + i);
+      g.fillStyle = i % 2 ? `rgba(232,191,99,${.5 + .5 * tw})` : `rgba(224,56,79,${.4 + .5 * tw})`;
+      if (i % 2) { trazoEstrella(g, w / 2 + Math.cos(a) * R * 1.35, w / 2 + Math.sin(a) * R * 1.35, w * .03 * (.6 + tw * .5)); }
+      else { const s = w * .05 * (.7 + tw * .4); trazoCorazon(g, w / 2 + Math.cos(a) * R * 1.35, w / 2 + Math.sin(a) * R * 1.35 - s / 2, s); }
+      g.fill();
+    }
+    dibujarAvatar(lab.av.juntos, w / 2, w / 2, R, 26);
+  }
+  g.globalAlpha = 1;
+}
+
+function ganarLab() {
+  lab.ganado = true; lab.fin = performance.now(); lab.sostenida = null; lab.cola = [];
+  ganados.add(lab.n); try { localStorage.setItem("adviento-juegos", JSON.stringify([...ganados])); } catch (err) {}
+  lab.info.textContent = "¡Llegaste hasta mí!";
+  lab.leer.hidden = false;
+  const cfg = lab.cfg;
+  setTimeout(() => { if (velo.hidden) return; confetiCorazones(); abrirNavidad(cfg); }, quieto ? 300 : 1600);
+}
+
+function abrirNavidad(cfg) {
+  const c = cfg.carta || {};
+  document.getElementById("n-tit").textContent = c.titulo || "";
+  const caja = document.getElementById("n-foto"); caja.innerHTML = "";
+  caja.appendChild(imagen({ src: cfg.foto, pie: c.pie || "Nosotros" }));
+  document.getElementById("n-pie").textContent = c.pie || "";
+  const t = document.getElementById("n-texto"); t.innerHTML = "";
+  for (const parrafo of (c.texto || "").split(/\n\s*\n/)) { const p = document.createElement("p"); p.textContent = parrafo; t.appendChild(p); }
+  const desp = document.getElementById("n-despedida"); desp.textContent = c.despedida || ""; desp.hidden = !c.despedida;
+  document.getElementById("n-firma").textContent = FIRMA;
+  navidad.hidden = false;
+  document.querySelector(".carta-navidad").scrollTop = 0;
+  document.getElementById("n-cerrar").focus({ preventScroll: true });
+}
+function cerrarNavidad() { navidad.hidden = true; if (lab && lab.leer && !velo.hidden) lab.leer.focus({ preventScroll: true }); }
+document.getElementById("n-cerrar").addEventListener("click", cerrarNavidad);
+navidad.addEventListener("click", e => { if (e.target === navidad) cerrarNavidad(); });
+
+const TECLAS = { arrowup: "arriba", arrowdown: "abajo", arrowleft: "izquierda", arrowright: "derecha", w: "arriba", s: "abajo", a: "izquierda", d: "derecha" };
+document.addEventListener("keydown", e => {
+  const dir = TECLAS[e.key.toLowerCase()];
+  if (!dir || e.ctrlKey || e.metaKey || e.altKey || !labJugable()) return;
+  e.preventDefault();
+  if (!e.repeat) { pedir(dir); sostener(dir); }
+});
+document.addEventListener("keyup", e => { const dir = TECLAS[e.key.toLowerCase()]; if (lab && lab.sostenida === dir) lab.sostenida = null; });
+addEventListener("blur", () => { if (lab) lab.sostenida = null; });
+
+/* Confeti de corazones al ganar */
+function confetiCorazones() {
+  if (quieto) return;
+  const c = document.createElement("canvas"); c.className = "confeti"; c.setAttribute("aria-hidden", "true");
+  document.body.appendChild(c);
+  const r = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  c.width = W * r; c.height = H * r; const g = c.getContext("2d"); g.scale(r, r);
+  const cols = ["#c8243a", "#e0384f", "#f4c3c8", "#e8bf63", "#fff5ec", "#9e1428", "#f48a9b"];
+  const ps = Array.from({ length: 160 }, (_, i) => {
+    const sube = i < 100, a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 6 + Math.random() * 8;
+    return { x: sube ? W / 2 + (Math.random() - .5) * 60 : Math.random() * W, y: sube ? H * .6 : -20 - Math.random() * H * .6,
+             vx: sube ? Math.cos(a) * v : (Math.random() - .5) * 1.5, vy: sube ? Math.sin(a) * v : 1 + Math.random() * 2,
+             s: 9 + Math.random() * 13, rot: (Math.random() - .5) * 1.2, vr: (Math.random() - .5) * .08, c: cols[i % cols.length], o: Math.random() * 6 };
+  });
+  const t0 = performance.now();
+  (function cuadro(t) {
+    const k = (t - t0) / 1000; g.clearRect(0, 0, W, H);
+    g.globalAlpha = Math.max(0, Math.min(1, 5.2 - k));
+    for (const p of ps) {
+      p.vx *= .985; p.vy = Math.min(p.vy + .17, 3.2);
+      p.x += p.vx + Math.sin(k * 3 + p.o) * .7; p.y += p.vy; p.rot += p.vr;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot + Math.sin(k * 4 + p.o) * .3); g.fillStyle = p.c;
+      trazoCorazon(g, 0, -p.s / 2, p.s); g.fill(); g.restore();
+    }
+    if (k < 5.2) requestAnimationFrame(cuadro); else c.remove();
+  })(t0);
 }
 
 estado(); pintar();

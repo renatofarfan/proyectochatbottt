@@ -18,6 +18,7 @@ calendario-adviento/
 ├── fotos/
 │   ├── dia1.jpg    ← foto de la carta del día 1
 │   ├── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (las 6 listas)
+│   ├── dia3.jpg    ← foto de los dos (el beso) para el laberinto del día 3
 │   └── dia4.jpg    ← foto del rompecabezas del día 4 (recortada justo a 3:4 o 4:3)
 └── INFORME.md      ← este informe
 ```
@@ -69,6 +70,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
 | `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
 | `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
+| `laberinto` | Laberinto del día 3: `{ titulo, foto, ella, cara, zoom, caras, carta: { titulo, pie, texto, despedida } }`. La foto se corta por la mitad: `ella` dice en qué mitad sale ella (`"izquierda"` o `"derecha"`), `cara` la altura de las caras (0 arriba, 1 abajo), `zoom` cuánto se acerca a la cara, y `caras` (opcional) el centro exacto de cada cara, ej. `{ ella: [0.25, 0.4], yo: [0.75, 0.38] }`. Ella (su mitad, en un círculo con borde dorado) recorre un laberinto 8×8 nuevo cada vez, que se juega con las flechas o WASD en el computador y en el celular deslizando el dedo (avanza por el pasillo hasta el próximo cruce), tocando hacia dónde ir o con los botones de flechas. Va dejando una estela de corazoncitos y él la espera en la meta latiendo y con destellos. Al llegar, las dos mitades se juntan, cae confeti de corazones y se abre la `carta` como una carta navideña (borde de bastón de caramelo, acebo dorado, foto completa en polaroid). Después queda el botón "Leer mi carta". Si falta la foto, los avatares salen con una "T" y una "N". |
 | `rompecabezas` | `{ src: "fotos/dia4.jpg" }`: la puerta abre a pantalla completa un rompecabezas de 12 piezas (3×4 si la foto es vertical, 4×3 si es horizontal). Se arrastra la pieza o se toca la pieza y luego la casilla; solo encaja en su lugar correcto (destello dorado y corazoncitos). Botón "Ver pista 💡" ilumina la foto guía 2 s. Al terminar: foto completa con marco brillante, confeti y a los 2 s el botón "Leer nota del Día N 💌" que abre la carta con `texto`. Si falta la foto se usa un dibujo provisorio. |
 | `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto, pos }`; con fotos, al encontrar cada pareja la foto sale en grande y completa (sin recorte) con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
 
@@ -89,7 +91,7 @@ Otros ajustes en el script:
 |-----|--------|
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
 | 2   | ✅ **Listo.** Título "¡Feliz cumplemes otra vez!!!", saludo "Hola otra vez, mi amor:" y el texto de él (cumplemes el 1 y el 2, y la invitación al juego). Memorice de 6 fotos, todas listas: `dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos" (Parque Araucano), `dia2-4.jpg` "Nuestro día en el museo", `dia2-5.jpg` "El día del curita", `dia2-6.jpg` "Cuando pedimos la hora" (unión civil). Cada pareja abre la foto en grande con su recuerdo; al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". |
-| 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
+| 3   | ✅ **Listo.** Laberinto "Llega hasta mí": ella recorre el laberinto hasta llegar a él. Al ganar se abre la carta navideña "Llegaste hasta mí" con la foto (pie "3 de junio"), su texto del primer beso ("La vez que probé el cielo…", Jardín Japonés, las flores ahogadas) y la despedida "Te amo". Título de la carta del día: "Encuéntrame" (el texto de introducción lo escribió Claude; se puede cambiar). Foto `fotos/dia3.jpg` (el beso): ella es la mitad izquierda, con `caras: { ella: [0.25, 0.34], yo: [0.71, 0.34] }` y `zoom: 1.05`. |
 | 4   | ✅ **Listo.** Rompecabezas "Día 4 ✨" con `fotos/dia4.jpg` y la carta de los 4 meses ("…te amo, mi ratoncita…"). Foto: los dos con mascarillas en el sillón. |
 | 5–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
