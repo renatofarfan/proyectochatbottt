@@ -278,6 +278,72 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
   .ficha span { transition: none; }
   .recuerdo-caja { animation: none; }
 }
+/* Trivia del día 5: pantalla completa sobre el fondo con nieve */
+body.en-trivia .wrap { visibility: hidden; }
+body.en-trivia { overflow: hidden; }
+.trivia {
+  position: fixed; inset: 0; z-index: 20; overflow: auto;
+  background: radial-gradient(ellipse at 50% 0%, rgba(138,19,36,.55), transparent 65%);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.t-col { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 1.2rem; padding-top: .4rem; }
+.t-top { display: flex; justify-content: space-between; align-items: center; }
+.t-volver { border: 1px solid rgba(232,191,99,.5); background: rgba(61,11,19,.5); color: var(--oro); font: 600 .85rem var(--f-body); padding: .5rem .95rem; border-radius: 999px; cursor: pointer; }
+.t-volver:hover { background: rgba(232,191,99,.15); }
+.t-volver:focus-visible, .t-op:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.t-cuenta { font: 700 .78rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--oro); font-variant-numeric: tabular-nums; }
+.t-head { text-align: center; display: grid; gap: .8rem; justify-items: center; }
+.t-head h2 { margin: 0; font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(1.7rem, 6.4vw, 2.5rem); line-height: 1.1; color: var(--crema); text-wrap: balance; text-shadow: 0 0 24px rgba(232,191,99,.25); }
+.t-head h2 em { color: var(--oro); font-style: italic; }
+.t-barra { display: flex; gap: clamp(6px, 2vw, 12px); justify-content: center; }
+.t-barra svg { width: clamp(28px, 8vw, 36px); height: auto; fill: transparent; stroke: rgba(232,191,99,.6); stroke-width: 1.6; transition: fill .4s, stroke .4s, transform .4s; }
+.t-barra svg.on { fill: var(--oro); stroke: var(--oro); filter: drop-shadow(0 0 6px rgba(232,191,99,.7)); animation: late .5s; }
+@keyframes late { 50% { transform: scale(1.35); } }
+.t-tarjeta {
+  position: relative; background: var(--crema); color: var(--tinta); border-radius: 16px;
+  padding: 1.6rem clamp(1rem, 4.5vw, 1.8rem) 1.4rem;
+  box-shadow: 0 25px 50px rgba(20,0,4,.5), inset 0 0 0 1.5px var(--oro), inset 0 0 0 6px var(--crema), inset 0 0 0 7px rgba(232,191,99,.55);
+  display: grid; gap: 1.1rem;
+}
+.t-tarjeta.entra { animation: sale .45s cubic-bezier(.2,.9,.3,1.15); }
+.t-num { margin: 0; text-align: center; font: 700 .72rem var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--rojo); }
+.t-preg { margin: -.4rem 0 0; text-align: center; font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(1.25rem, 4.8vw, 1.55rem); line-height: 1.25; color: var(--carmesi); text-wrap: balance; }
+.t-ops { display: grid; gap: .7rem; }
+.t-op {
+  display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 58px; text-align: left;
+  padding: .75rem 1rem; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid rgba(184,138,44,.55); background: #fff; color: var(--tinta);
+  font: 600 1.02rem/1.3 var(--f-body); box-shadow: 0 2px 0 rgba(184,138,44,.35);
+  transition: background .25s, border-color .25s, transform .15s, box-shadow .25s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.t-op b { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--crema); color: var(--carmesi); font: 700 .95rem var(--f-display); box-shadow: inset 0 0 0 1.5px var(--oro); }
+.t-op:hover:not(:disabled) { background: #fff9f2; border-color: var(--oro); }
+.t-op:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.t-op.mal { background: #fbe1e3; border-color: #e58a95; color: #8a2a36; animation: no .45s; }
+.t-op.mal b { background: #f4c3c8; color: #8a2a36; box-shadow: none; }
+.t-op.bien { background: linear-gradient(135deg, #fdf0c8, #f3d488); border-color: var(--oro-osc); color: var(--tinta); box-shadow: 0 0 0 3px rgba(232,191,99,.45), 0 0 22px rgba(232,191,99,.75); }
+.t-op.bien b { background: #4f8a4b; color: #fff; box-shadow: none; }
+.t-op:disabled { cursor: default; }
+.t-msj { margin: 0; min-height: 1.6em; text-align: center; font-family: var(--f-carta); font-style: italic; font-size: 1.02rem; color: var(--rojo); }
+.t-msj.bien { color: #3f7a3b; font-weight: 500; }
+.t-msj.nuevo { animation: sale .35s ease-out; }
+.t-gana { display: grid; gap: 1.3rem; justify-items: center; }
+.t-insignia {
+  text-align: center; padding: .9rem 1.4rem; border-radius: 999px;
+  background: linear-gradient(145deg, #f3d488, var(--oro) 50%, var(--oro-osc)); color: var(--tinta);
+  font: 700 clamp(.95rem, 3.8vw, 1.1rem) var(--f-body); letter-spacing: .02em;
+  box-shadow: 0 0 0 3px var(--crema), 0 0 0 5px var(--oro), 0 10px 30px rgba(232,191,99,.45);
+  animation: insignia .8s cubic-bezier(.2,.9,.3,1.4);
+}
+@keyframes insignia { from { transform: scale(.3) rotate(-12deg); opacity: 0; } }
+.t-gana .carta { margin-top: 26px; max-height: none; overflow: visible; animation-delay: .35s; animation-fill-mode: backwards; }
+.t-gana .cuerpo p:first-child::first-letter { font-size: 1.5em; }
+.t-otra { border: 0; background: none; color: var(--oro); font: 700 .9rem var(--f-body); text-decoration: underline; cursor: pointer; padding: .4rem; }
+.t-corazon { position: fixed; z-index: 40; pointer-events: none; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .t-tarjeta.entra, .t-op.mal, .t-msj.nuevo, .t-insignia, .t-gana .carta, .t-barra svg.on { animation: none; }
+}
 </style>
 
 <canvas id="nieve" aria-hidden="true"></canvas>
@@ -324,6 +390,21 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
     <figure class="polaroid"><div id="r-foto"></div><figcaption id="r-pie"></figcaption></figure>
     <p class="recuerdo-texto" id="r-texto"></p>
     <button class="cerrar" id="r-seguir" type="button">Seguir jugando</button>
+  </div>
+</div>
+
+
+<div class="trivia" id="trivia" hidden role="dialog" aria-modal="true" aria-labelledby="t-titulo">
+  <div class="t-col">
+    <div class="t-top">
+      <button class="t-volver" id="t-volver" type="button">← Volver al calendario</button>
+      <span class="t-cuenta" id="t-cuenta"></span>
+    </div>
+    <div class="t-head">
+      <h2 id="t-titulo"></h2>
+      <div class="t-barra" id="t-barra" role="img"></div>
+    </div>
+    <div id="t-zona"></div>
   </div>
 </div>
 
@@ -384,7 +465,38 @@ Para celebrar jugaremos a algo: tendrás que encontrar las parejas de las fotos,
   },
   /* 3 */ { titulo: "Nuestro primer beso", texto: "Un día 3 nos dimos nuestro primer beso, y todavía me acuerdo de todo.\nEscribe aquí dónde fue y qué sentiste.\n\nHoy te debo uno igual de bueno.", vale: "Vale por un beso\nde esos que no se olvidan" },
   /* 4 */ { titulo: "Una canción", texto: "Esta canción me hace pensar en ti.", link: { texto: "Escúchala aquí", url: "https://open.spotify.com/" } },
-  /* 5 */ { titulo: "3 cosas que amo de ti", texto: "1. …\n2. …\n3. …" },
+  /* 5 */ {
+    // Trivia: se abre a pantalla completa. ok = posición de la respuesta correcta (0 = A, 1 = B, 2 = C, 3 = D).
+    // lindo = comentario que aparece al acertar. Al ganar se muestra la insignia y la carta (texto de abajo).
+    trivia: {
+      titulo: "Día 5: ¿Qué tanto nos <em>conocemos</em>? ✨",
+      insignia: "🏆 Puntaje Perfecto: Polola Experta Tefi",
+      preguntas: [
+        { p: "¿Dónde iba a lanzarme originalmente para darte nuestro primer beso?",
+          ops: ["En el cine", "En el Jardín Japonés", "En el metro", "En un café"], ok: 2,
+          lindo: "¡Sí! El metro casi fue testigo de mis nervios 🚇💋" },
+        { p: "¿Cuándo y dónde fue nuestra primera salida?",
+          ops: ["El 18 de mayo, en la Quinta Normal", "El 11 de mayo, en el Parque Araucano", "El 3 de junio, en el cine", "El 25 de abril, en el cerro San Cristóbal"], ok: 1,
+          lindo: "¡Exacto! Ese día empezó todo ✨" },
+        { p: "¿Qué me enamoró de ti?",
+          ops: ["Tus ojos", "Tu carita", "Tu personalidad", "Todas las anteriores y más"], ok: 2,
+          lindo: "Tu forma de ser me enamoró… (aunque los ojitos y la carita ayudaron harto 😍)" },
+        { p: "¿Qué es lo que me encanta que me hagas?",
+          ops: ["Que me beses los cachetitos", "Que me hagas cariñitos", "Que me des comida", "Nada 😳"], ok: 0,
+          lindo: "¡Correcto! Ve preparando esos besitos 😘" },
+        { p: "¿Qué canción me recuerda a ti y te dediqué por primera vez?",
+          ops: ["Cinderella", "Yellow", "Nuestro amor", "Mi bendición"], ok: 0,
+          lindo: "¡Cinderella! Nuestra canción 🎶💛" },
+      ],
+      errores: [
+        "¡Mmm, casi! Te doy otra oportunidad 🤨",
+        "¿En serio? Piénsalo bien jajaja",
+        "Error de memoria, intenta de nuevo ❤️",
+      ],
+    },
+    titulo: "¡Puntaje perfecto!",
+    texto: "Felicidades por completar el quiz, eres la mejor del mundo. Cada día te amo cada vez más y no me imagino sin ti.\n\nTe amo demasiado, amor.",
+  },
   /* 6 */ { titulo: "Vale por elegir la película", texto: "Sin reclamos de mi parte. Bueno, casi.", vale: "Vale por elegir la peli\nsin derecho a veto" },
   /* 7 */ { titulo: "Pista", texto: "Busca debajo de tu almohada 👀" },
   /* 8 */ { titulo: "Un chiste interno", texto: "Escribe aquí ese chiste que solo ustedes entienden." },
@@ -474,7 +586,8 @@ function abrir(n, boton) {
   abiertas.add(n); guardar(); estado();
   boton.classList.add("abierta"); boton.classList.remove("hoy");
   if (!yaAbierta) chispas(boton);
-  setTimeout(() => mostrar(n), yaAbierta ? 0 : 650);
+  const abrirCon = DIAS[n - 1] && DIAS[n - 1].trivia ? trivia : mostrar;
+  setTimeout(() => abrirCon(n), yaAbierta ? 0 : 650);
 }
 
 const velo = document.getElementById("velo");
@@ -597,12 +710,123 @@ function memorice(cont, n, d, vale) {
   cont.append(h, info, tab, otra);
 }
 
+/* Trivia: una pregunta a la vez; error = shake + frase chistosa; acierto = dorado + corazones; al final confeti, insignia y carta */
+const triviaEl = document.getElementById("trivia");
+const LETRAS = "ABCD";
+let triviaTimer = null;
+function trivia(n) {
+  const d = DIAS[n - 1], T = d.trivia, total = T.preguntas.length;
+  const zona = document.getElementById("t-zona"), barra = document.getElementById("t-barra"), cuenta = document.getElementById("t-cuenta");
+  document.getElementById("t-titulo").innerHTML = T.titulo;
+  let actual = 0, error = 0;
+  ultimoFoco = document.activeElement;
+  document.body.classList.add("en-trivia");
+  triviaEl.hidden = false; triviaEl.scrollTop = 0;
+  const progreso = (k) => {
+    barra.innerHTML = "";
+    for (let i = 0; i < total; i++) {
+      barra.insertAdjacentHTML("beforeend", CORAZON);
+      if (i < k) barra.lastElementChild.classList.add("on");
+    }
+    barra.setAttribute("aria-label", `${k} de ${total} correctas`);
+    cuenta.textContent = `${k}/${total}`;
+  };
+  const pregunta = () => {
+    const q = T.preguntas[actual];
+    progreso(actual);
+    zona.innerHTML = "";
+    const card = document.createElement("div"); card.className = "t-tarjeta entra";
+    card.innerHTML = `<p class="t-num">Pregunta ${actual + 1} de ${total}</p><p class="t-preg"></p><div class="t-ops"></div><p class="t-msj" aria-live="polite"></p>`;
+    card.querySelector(".t-preg").textContent = q.p;
+    const ops = card.querySelector(".t-ops"), msj = card.querySelector(".t-msj");
+    const decir = (txt, bien) => { msj.textContent = txt; msj.className = "t-msj" + (bien ? " bien" : ""); void msj.offsetWidth; msj.classList.add("nuevo"); };
+    q.ops.forEach((txt, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "t-op";
+      b.innerHTML = `<b>${LETRAS[i]}</b><span></span>`; b.querySelector("span").textContent = txt;
+      b.addEventListener("click", () => {
+        if (i !== q.ok) {
+          b.classList.remove("mal"); void b.offsetWidth; b.classList.add("mal");
+          decir(T.errores[error++ % T.errores.length]);
+          return;
+        }
+        ops.querySelectorAll("button").forEach(x => x.disabled = true);
+        b.classList.remove("mal"); b.classList.add("bien");
+        decir(q.lindo || "¡Correcto! ❤️", true);
+        corazones(b);
+        progreso(actual + 1);
+        actual++;
+        triviaTimer = setTimeout(actual < total ? pregunta : ganar, 1200);
+      });
+      ops.appendChild(b);
+    });
+    zona.appendChild(card);
+    triviaEl.scrollTop = 0;
+  };
+  const ganar = (repetir) => {
+    progreso(total);
+    if (!ganados.has(n)) { ganados.add(n); try { localStorage.setItem("adviento-juegos", JSON.stringify([...ganados])); } catch (err) {} }
+    zona.innerHTML = "";
+    const g = document.createElement("div"); g.className = "t-gana";
+    g.innerHTML = `<div class="t-insignia" role="status"></div>
+      <div class="carta"><div class="sello" aria-hidden="true">${CORAZON}</div><div class="hoja">
+        <span class="dia">${n} de diciembre</span><h2></h2><div class="cuerpo"></div><span class="firma"></span>
+      </div></div>
+      <button class="t-otra" type="button">Jugar otra vez</button>`;
+    g.querySelector(".t-insignia").textContent = T.insignia;
+    const h = g.querySelector("h2"); h.textContent = d.titulo || ""; h.hidden = !d.titulo;
+    for (const parrafo of (d.texto || "").split(/\n\s*\n/)) { const p = document.createElement("p"); p.textContent = parrafo; g.querySelector(".cuerpo").appendChild(p); }
+    g.querySelector(".firma").textContent = FIRMA;
+    g.querySelector(".t-otra").addEventListener("click", () => { actual = 0; error = 0; pregunta(); });
+    zona.appendChild(g);
+    triviaEl.scrollTop = 0;
+    if (repetir !== true) confeti();
+  };
+  if (ganados.has(n)) ganar(true); else pregunta();
+  document.getElementById("t-volver").focus({ preventScroll: true });
+}
+function cerrarTrivia() {
+  clearTimeout(triviaTimer);
+  triviaEl.hidden = true;
+  document.body.classList.remove("en-trivia");
+  if (ultimoFoco) ultimoFoco.focus();
+}
+document.getElementById("t-volver").addEventListener("click", cerrarTrivia);
+
+function volar(txt, x, y, dx, dy, dur, tam, giro) {
+  const s = document.createElement("span");
+  s.className = "t-corazon"; s.textContent = txt;
+  s.style.cssText += `left:${x}px;top:${y}px;font-size:${tam}px;`;
+  document.body.appendChild(s);
+  s.animate([
+    { transform: "translate(-50%,-50%) scale(.4) rotate(0)", opacity: 0 },
+    { transform: "translate(-50%,-50%) scale(1) rotate(0)", opacity: 1, offset: .12 },
+    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.9) rotate(${giro}deg)`, opacity: 0 },
+  ], { duration: dur, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => s.remove();
+}
+function corazones(el) {
+  if (quieto) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const x = r.left + r.width * (.2 + Math.random() * .6), y = r.top + r.height / 2;
+    volar(["💛", "❤️", "💕", "💖"][i % 4], x, y, (Math.random() - .5) * 140, -60 - Math.random() * 90, 900 + Math.random() * 400, 14 + Math.random() * 10, (Math.random() - .5) * 60);
+  }
+}
+function confeti() {
+  if (quieto) return;
+  const simbolos = ["❤️", "💖", "💛", "⭐", "✨", "🌟", "💕"];
+  for (let i = 0; i < 70; i++) {
+    setTimeout(() => {
+      volar(simbolos[i % simbolos.length], Math.random() * innerWidth, -20, (Math.random() - .5) * 160, innerHeight + 60, 2600 + Math.random() * 1800, 14 + Math.random() * 16, (Math.random() - .5) * 540);
+    }, Math.random() * 1400);
+  }
+}
+
 function cerrar() { if (!recuerdo.hidden) cerrarRecuerdo(); velo.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
 document.getElementById("cerrar").addEventListener("click", cerrar);
 velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar();
+  if (!triviaEl.hidden) cerrarTrivia(); else if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar();
 });
 window.addEventListener("hashchange", () => location.reload());
 

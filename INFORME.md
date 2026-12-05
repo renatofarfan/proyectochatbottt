@@ -68,6 +68,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `foto`      | `{ src: "fotos/diaN.jpg", pie: "texto bajo la polaroid" }`          |
 | `vale`      | Cupón canjeable; usa `\n` para el salto de línea.                   |
 | `link`      | `{ texto: "Escúchala aquí", url: "https://..." }`                   |
+| `trivia`    | Trivia a pantalla completa: `{ titulo, insignia, preguntas: [{ p, ops: [4 textos], ok: índice 0-3, lindo }], errores: [...] }`. Al ganar muestra la insignia y una carta con `titulo` y `texto` del día. Se recuerda como ganada (clave `adviento-juegos`). |
 | `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto, pos }`; con fotos, al encontrar cada pareja la foto sale en grande y completa (sin recorte) con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
 
 Otros ajustes en el script:
@@ -88,7 +89,8 @@ Otros ajustes en el script:
 | 1   | ✅ **Listo.** Carta de cumplemes escrita por él, con la foto `fotos/dia1.jpg` (pie: "Una de mis fotos favoritas, cuando no éramos pololos jeje") y la despedida "Te amo, mi Tefifi". |
 | 2   | ✅ **Listo.** Título "¡Feliz cumplemes otra vez!!!", saludo "Hola otra vez, mi amor:" y el texto de él (cumplemes el 1 y el 2, y la invitación al juego). Memorice de 6 fotos, todas listas: `dia2-1.jpg` "La primera foto que te saqué", `dia2-2.jpg` "La primera con tu consentimiento", `dia2-3.jpg` "Nuestra primera foto juntos" (Parque Araucano), `dia2-4.jpg` "Nuestro día en el museo", `dia2-5.jpg` "El día del curita", `dia2-6.jpg` "Cuando pedimos la hora" (unión civil). Cada pareja abre la foto en grande con su recuerdo; al ganar aparece el vale "Vale por una cita de cumplemes (tú eliges dónde)". |
 | 3   | ⏳ Ejemplo provisorio ("Nuestro primer beso", con un vale por un beso). Falta el recuerdo real del primer beso. |
-| 4–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
+| 5   | ✅ **Listo.** Trivia a pantalla completa "Día 5: ¿Qué tanto nos conocemos? ✨" (campo `trivia`): 5 preguntas, barra de 5 corazones, error = vibra en rojo con frase chistosa, acierto = dorado con corazones y pasa sola a los 1,2 s. Al ganar: confeti, insignia "🏆 Puntaje Perfecto: Polola Experta Tefi" y la carta. ⚠️ La alternativa B de la pregunta 2 (primera salida) es inventada: confirmar fecha y lugar. |
+| 4, 6–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
 La idea de las cartas: en cada una le dice **una razón por la que la ama** (así lo anuncia la carta del día 1).
 
