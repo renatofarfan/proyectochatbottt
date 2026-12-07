@@ -28,6 +28,9 @@ calendario-adviento/
 La página carga las fotos por ruta relativa (`fotos/dia1.jpg`), así que las fotos deben publicarse
 junto al `index.html`.
 
+`calendario-con-fotos.html` es una copia de `index.html` con todas las fotos metidas dentro del archivo:
+funciona sola, sin la carpeta `fotos/`. Se edita siempre `index.html` y después se vuelve a generar esta copia.
+
 ## Diseño (ya aprobado, no cambiar sin que lo pida)
 
 - **Paleta roja:** fondo rojo vino, rojo carmesí, rojo vivo, rosado suave, dorado y crema.
