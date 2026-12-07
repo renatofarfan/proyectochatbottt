@@ -20,7 +20,8 @@ calendario-adviento/
 │   ├── dia2-1.jpg … dia2-6.jpg  ← fotos del memorice del día 2 (las 6 listas)
 │   ├── dia3.jpg    ← foto de los dos (el beso) para el laberinto del día 3
 │   ├── dia4.jpg    ← foto del rompecabezas del día 4 (recortada justo a 3:4 o 4:3)
-│   └── dia6.jpg    ← foto de los dos que sale del regalo del día 6
+│   ├── dia6.jpg    ← foto de los dos que sale del regalo del día 6
+│   └── dia7.jpg    ← foto de ella (con flores y bufanda) que sale del cofre del día 7
 └── INFORME.md      ← este informe
 ```
 
@@ -75,6 +76,7 @@ Campos de cada día (todos opcionales menos `texto`):
 | `laberinto` | Laberinto del día 3: `{ titulo, foto, ella, cara, zoom, caras, carta: { titulo, pie, texto, despedida } }`. La foto se corta por la mitad: `ella` dice en qué mitad sale ella (`"izquierda"` o `"derecha"`), `cara` la altura de las caras (0 arriba, 1 abajo), `zoom` cuánto se acerca a la cara, y `caras` (opcional) el centro exacto de cada cara, ej. `{ ella: [0.25, 0.4], yo: [0.75, 0.38] }`. Ella (su mitad, en un círculo con borde dorado) recorre un laberinto 8×8 nuevo cada vez, que se juega con las flechas o WASD en el computador y en el celular deslizando el dedo (avanza por el pasillo hasta el próximo cruce), tocando hacia dónde ir o con los botones de flechas. Va dejando una estela de corazoncitos y él la espera en la meta latiendo y con destellos. Al llegar, las dos mitades se juntan, cae confeti de corazones y se abre la `carta` como una carta navideña (borde de bastón de caramelo, acebo dorado, foto completa en polaroid). Después queda el botón "Leer mi carta". Si falta la foto, los avatares salen con una "T" y una "N". |
 | `rompecabezas` | `{ src: "fotos/dia4.jpg" }`: la puerta abre a pantalla completa un rompecabezas de 12 piezas (3×4 si la foto es vertical, 4×3 si es horizontal). Se arrastra la pieza o se toca la pieza y luego la casilla; solo encaja en su lugar correcto (destello dorado y corazoncitos). Sin ayudas: el tablero empieza vacío (sin foto guía) y no hay botón de pista. Al terminar: foto completa con marco brillante, confeti y a los 2 s el botón "Leer nota del Día N 💌" que abre la carta con `texto`. Si falta la foto se usa un dibujo provisorio. |
 | `regalo` | Regalo por capas a pantalla completa: `{ titulo, foto, pie, capas: [7 textos] }`. Una caja envuelta en 7 papeles (rojo con dorado, verde bosque, rosa con corazones, azul estrellado, crema con corazones, dorado, escocés). Cada capa se rompe con 3 toques (la caja rebota, suelta chispas doradas y se le marcan grietas); al romperse, el papel vuela en pedazos y la razón de esa capa queda en la tarjeta principal y en la lista "Lo que me gusta de ti". Al abrir la última capa salta la tapa con confeti, sale la foto en polaroid con brillo dorado y se despliega la carta navideña con `titulo`, `texto`, `vale` y `despedida` del día. Se recuerda en qué capa iba (clave `adviento-regalo`) y si ya lo abrió entero (`adviento-juegos`). Botón "Envolverlo otra vez" para repetirlo. |
+| `candado` | Candado a pantalla completa: `{ titulo, sub, foto, pie, pistas: [{ p, clave }] }`. Arriba un cofre burdeos con bandas doradas cerrado con un candado dorado, y debajo un visor con todos los dígitos (`_ _ - _ _ - _ - …`). Cada pista es una tarjeta con su texto y una rueda por dígito (botones ▲ y ▼ del 0 al 9; también se puede deslizar el dedo sobre el número o usar las flechas y los números del teclado). El botón dorado fijo "Intentar abrir el cofre 🔓" revisa todo: si falla, el candado vibra y dice cuántas pistas lleva correctas (sin decir cuáles). Si acierta todo: se suelta el arco con un destello, el candado cae, se abre la tapa con rayos de luz, confeti de corazones y estrellas, sube la foto en polaroid con `pie` y se despliega la carta navideña con `titulo`, `texto` y `despedida` del día. Se recuerdan los números elegidos (clave `adviento-candado`) y si ya lo abrió (`adviento-juegos`). Botón "Cerrar el cofre otra vez" para repetirlo. |
 | `juego`     | Memorice: `{ titulo: "...", fichas: [...] }` con 6 fichas = 6 parejas, siempre desordenadas al azar. Las fichas pueden ser emojis o fotos `{ src, pie, texto, pos }`; con fotos, al encontrar cada pareja la foto sale en grande y completa (sin recorte) con su pie y el texto de qué pasó ese día. Si el día tiene `vale`, aparece al ganar. Si falta una foto, se ve un recuadro rosado con el pie. |
 
 Otros ajustes en el script:
@@ -99,7 +101,8 @@ Otros ajustes en el script:
 | 4   | ✅ **Listo.** Rompecabezas "Día 4 ✨" con `fotos/dia4.jpg` y la carta de los 4 meses ("…te amo, mi ratoncita…"). Foto: los dos con mascarillas en el sillón. |
 | 5   | ✅ **Listo.** Trivia a pantalla completa "Día 5: ¿Qué tanto nos conocemos? ✨" (campo `trivia`): 5 preguntas, barra de 5 corazones, error = vibra en rojo con frase chistosa, acierto = dorado con corazones y pasa sola a los 1,2 s. Al ganar: confeti, insignia "🏆 Puntaje Perfecto: Polola Experta Tefi" y la carta. Pregunta 2: la correcta es A, "El 18 de mayo, en la Quinta Normal". Pregunta 3: la correcta es D, "Todas las anteriores y más". |
 | 6   | ✅ **Listo.** Regalo por capas "Día 6: Abre tu regalo capa por capa 🎁✨" (campo `regalo`) con sus 7 razones (ojitos, humor, ceño y nariz, cuando se taima, admiración, la paz que le da, "me encantas tú completa"). Al final: foto `fotos/dia6.jpg` (selfie de los dos), carta "Para mi Stephanie" ("Gracias por ser tú misma conmigo…") y el cupón "Un cupón para que vayamos a comer sushito, jeje 🍣". El título de la carta y el pie de la foto ("Tú y yo ❤") los puso Claude; se pueden cambiar. |
-| 7–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
+| 7   | ✅ **Listo.** Candado "Día 7: El Candado de Nuestra Historia 🔐✨" (campo `candado`): 9 pistas, clave `18247781253` (18 primera salida · 24 primera vez que hablaron · 7 BTS · 7 Hokage · 8 mes en que empezaron a pololear · 1 día que le pidió pololeo · 2 día que dijo que sí · 5 hijos · 3 primer beso). Al abrir: foto `fotos/dia7.jpg` con el pie "Me encantan tus ojitos cuando me miran" y la carta "BIEEEEEN, adivinaste la contraseña del candado…" con la despedida "TE AMOOOOOOOOO". El título de la carta, "Mi detective favorita", lo puso Claude; se puede cambiar. |
+| 8–24 | ⏳ Textos de ejemplo. Varios dicen "Escribe aquí…" y deben reemplazarse. |
 
 La idea de las cartas: en cada una le dice **una razón por la que la ama** (así lo anuncia la carta del día 1).
 
@@ -109,7 +112,7 @@ Cuando él mande un día nuevo:
 
 ## Pendientes
 
-1. Escribir los días 7 al 24.
+1. Escribir los días 8 al 24.
 2. ~~Poner `BLOQUEAR_POR_FECHA = true`~~ ✅ hecho.
 3. Publicarlo en algún lugar donde ella no lo vea antes de tiempo (ver abajo) y mandarle el link.
 
