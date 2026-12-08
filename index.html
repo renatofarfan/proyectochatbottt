@@ -222,6 +222,7 @@ footer { text-align: center; font-family: var(--f-mano); font-size: 1.4rem; colo
   background: rgba(244,195,200,.75); box-shadow: 0 1px 2px rgba(0,0,0,.1);
 }
 .polaroid img { display: block; width: 100%; aspect-ratio: 828 / 607; object-fit: cover; }
+.polaroid.vertical img { aspect-ratio: 4 / 5; object-position: 50% 45%; }
 .polaroid figcaption { font-family: var(--f-mano); font-weight: 600; font-size: 1.3rem; line-height: 1.2; text-align: center; color: var(--tinta); padding: .6rem .3rem .8rem; text-wrap: balance; }
 .vale {
   position: relative; background: #fde8ea;
@@ -1162,7 +1163,17 @@ Te amo, mi princesa, y tú sabes que mi amor por ti es infinito. Nada me hará n
 Te amo, mi princesa, eres la mejor del mundo. Ya quiero que pasen los años y tener una familia feliz los dos.`,
     despedida: "TE AMOOOOOOOOO",
   },
-  /* 8 */ { titulo: "Un chiste interno", texto: "Escribe aquí ese chiste que solo ustedes entienden." },
+  /* 8 */ {
+    titulo: "Una carta abierta",
+    saludo: "Hola, amor de mi vida:",
+    foto: { src: "fotos/dia8.jpg", pie: "Mi refugio, mi paz, mi hogar", vertical: true },
+    texto: `Bueno, vamos en el día 8, y hoy no es un juego, sino una carta abierta desde lo más profundo de mi corazón. Solo quería recordarte que tú eres mi razón de existir, mi motivo para respirar y la fuerza que me impulsa a querer seguir adelante pase lo que pase. Cada día que pasa me enamoro más de ti; a veces siento que ni siquiera debería ser posible amar tanto a alguien, pero lo hago, amor, con cada parte de lo que soy.
+
+Un futuro sin ti simplemente no existe en mi mente ni en mis planes. Desde que estás en mi vida, todo cobró un sentido distinto, más cálido y más real. Eres mi refugio cuando el mundo pesa, mi paz en medio del ruido y la certeza más bonita que tengo. No me importa lo que traiga el mañana, porque sé que mientras pueda tomar tu mano y caminar a tu lado, todo va a valer la pena.
+
+Gracias por ser mi hogar, por iluminar mis días con tu sonrisa y por dejarme amarte de esta manera tan inmensa. Hoy, en este día 8 y en cada uno de los días que nos quedan por vivir, te vuelvo a elegir sin dudarlo ni un segundo.`,
+    despedida: "Te amo con toda mi alma",
+  },
   /* 9 */ { titulo: "Vale por un masaje", texto: "Quince minutos, sin mirar el reloj.", vale: "Vale por un masaje\nde 15 minutos (o más)" },
   /* 10 */ { titulo: "Lo que más me gusta de nosotros", texto: "Escribe aquí algo que hacen juntos y que te encanta." },
   /* 11 */ { titulo: "Plan de hoy", texto: "Esta noche te paso a buscar. Ponte zapatillas cómodas." },
@@ -1275,6 +1286,7 @@ function mostrar(n) {
   poner("c-despedida", d.despedida);
   const f = document.getElementById("c-foto");
   f.hidden = !d.foto;
+  f.classList.toggle("vertical", !!(d.foto && d.foto.vertical));
   if (d.foto) { document.getElementById("c-img").src = d.foto.src; document.getElementById("c-img").alt = d.foto.pie || "Foto de nosotros"; document.getElementById("c-pie").textContent = d.foto.pie || ""; }
   const t = document.getElementById("c-texto");
   t.innerHTML = "";
