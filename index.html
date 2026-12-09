@@ -758,6 +758,87 @@ body.en-candado { overflow: hidden; }
   .ck-aura, .ck-foto::after, .ck-destellos i, .ck-abrir::after, .ck-candado.tiembla, .ck-cofre.abierto .ck-rayos, .ck-final .carta-navidad.despliega, .ck-msj.nuevo, .ck-visor b.cambio { animation: none; }
   .ck-escena, .ck-foto, .ck-luz, .ck-tapa, .ck-tapa-in, .ck-rayos, .ck-candado .arco { transition: none !important; }
 }
+/* Día 9: ¿Quién es más probable que...? (cartas deslizables) */
+body.en-mazo .wrap { visibility: hidden; }
+body.en-mazo { overflow: hidden; }
+.mz-pantalla {
+  position: fixed; inset: 0; z-index: 20; overflow: auto; overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 50% 30%, rgba(232,191,99,.14), transparent 50%), radial-gradient(ellipse at 50% 0%, rgba(138,19,36,.6), transparent 65%);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 2rem max(16px, env(safe-area-inset-left, 0px));
+}
+.mz-col { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 1.1rem; padding-top: .4rem; }
+.mz-pantalla .t-head h2 { font-size: clamp(1.45rem, 6vw, 2.2rem); }
+.mz-barra { width: min(260px, 70%); height: 6px; border-radius: 99px; background: rgba(232,191,99,.18); overflow: hidden; }
+.mz-barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--oro-osc), var(--oro), #fbe7b0); transition: width .4s ease; }
+.mz-mazo { position: relative; width: min(330px, 82vw); aspect-ratio: 3 / 4; margin: .6rem auto 0; }
+.mz-carta {
+  position: absolute; inset: 0; border-radius: 22px; padding: 9px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  background: linear-gradient(145deg, #fbe7b0, var(--oro) 45%, var(--oro-osc));
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  transition: transform .35s cubic-bezier(.2,.8,.3,1.1), opacity .35s;
+  will-change: transform;
+}
+.mz-carta:active { cursor: grabbing; }
+.mz-carta.arrastra { transition: none; }
+.mz-carta.vuela { transition: transform .5s ease-in, opacity .5s ease-in; opacity: 0; }
+.mz-cara {
+  position: relative; height: 100%; border-radius: 15px; overflow: hidden; display: grid; place-content: center; gap: 1rem; text-align: center;
+  padding: 1.6rem 1.3rem;
+  background: radial-gradient(circle at 0 0, rgba(244,195,200,.6), transparent 34%), radial-gradient(circle at 100% 100%, rgba(244,195,200,.6), transparent 34%), radial-gradient(rgba(232,191,99,.28) 1px, transparent 1.6px) 0 0 / 20px 20px, var(--crema);
+  box-shadow: inset 0 0 0 1.5px var(--oro), inset 0 0 0 6px var(--crema), inset 0 0 0 7px rgba(232,191,99,.6);
+  color: var(--tinta);
+}
+.mz-num { font: 700 .72rem var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--oro-osc); }
+.mz-emo { font-size: 2.4rem; line-height: 1; }
+.mz-preg { margin: 0; font: italic 700 clamp(1.3rem, 5.6vw, 1.65rem)/1.25 var(--f-display); color: var(--carmesi); text-wrap: balance; }
+.mz-ayuda { font: 500 .8rem var(--f-body); color: #8a5a60; }
+.mz-sello {
+  position: absolute; top: 1.4rem; padding: .35rem .8rem; border-radius: 10px; font: 800 1.15rem var(--f-body); letter-spacing: .04em; opacity: 0; pointer-events: none; white-space: nowrap;
+  border: 3px solid var(--oro); background: rgba(255,255,255,.75);
+}
+.mz-sello.izq { left: 1rem; transform: rotate(-14deg); color: #1f5fa8; box-shadow: 0 0 18px rgba(80,150,230,.75), inset 0 0 8px rgba(80,150,230,.4); }
+.mz-sello.der { right: 1rem; transform: rotate(14deg); color: #d0386a; box-shadow: 0 0 18px rgba(244,120,160,.8), inset 0 0 8px rgba(244,120,160,.4); }
+.mz-carta.atras { pointer-events: none; }
+.mz-botones { display: flex; justify-content: center; gap: .9rem; flex-wrap: wrap; }
+.mz-btn {
+  flex: 1 1 140px; max-width: 220px; border: 2px solid var(--oro); border-radius: 999px; padding: .95rem 1rem; cursor: pointer;
+  font: 700 1.05rem var(--f-body); color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.35); transition: transform .15s, filter .15s;
+}
+.mz-btn.izq { background: linear-gradient(135deg, #2c6fb8, #1b4a80); }
+.mz-btn.der { background: linear-gradient(135deg, #e0507e, #b02a55); }
+.mz-btn:hover { filter: brightness(1.1); }
+.mz-btn:active { transform: scale(.95); }
+.mz-btn:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+.mz-btn:disabled { opacity: .4; cursor: default; }
+.mz-chiste {
+  position: fixed; left: 50%; top: 42%; z-index: 30; pointer-events: none; max-width: 86vw; text-align: center;
+  padding: .7rem 1.2rem; border-radius: 16px; background: rgba(255,245,236,.96); color: var(--carmesi);
+  font: italic 700 clamp(1.05rem, 4.6vw, 1.3rem)/1.3 var(--f-display); border: 2px solid var(--oro); box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  animation: flotaChiste 1.7s ease forwards;
+}
+@keyframes flotaChiste { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.05); } 25% { transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50px); } }
+.mz-res { display: grid; gap: 1.2rem; }
+.mz-res[hidden] { display: none; }
+.mz-veredicto { background: rgba(61,11,19,.65); border: 1px solid rgba(232,191,99,.5); border-radius: 18px; padding: 1.3rem clamp(1rem, 5vw, 1.6rem); display: grid; gap: 1rem; text-align: center; animation: sale .6s cubic-bezier(.2,.9,.3,1.15); }
+.mz-veredicto h3 { margin: 0; font: italic 700 clamp(1.3rem, 5.4vw, 1.6rem)/1.2 var(--f-display); color: var(--oro); text-wrap: balance; }
+.mz-marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem; }
+.mz-marcador div { display: grid; gap: .2rem; }
+.mz-marcador b { font: 800 2.6rem/1 var(--f-display); }
+.mz-marcador span { font: 700 .85rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.mz-marcador .r b { color: #7fb4ee; }
+.mz-marcador .s b { color: #f48aae; }
+.mz-marcador .vs { font: italic 700 1.2rem var(--f-display); color: var(--oro); }
+.mz-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; text-align: left; }
+.mz-lista li { display: flex; justify-content: space-between; gap: .8rem; font: .92rem/1.35 var(--f-body); color: var(--crema); border-bottom: 1px dashed rgba(232,191,99,.25); padding-bottom: .4rem; }
+.mz-lista li em { font-style: normal; font-weight: 700; white-space: nowrap; }
+.mz-lista li em.r { color: #7fb4ee; }
+.mz-lista li em.s { color: #f48aae; }
+.mz-abrir { justify-self: center; border: 2px solid var(--oro); background: linear-gradient(135deg, var(--rojo), var(--carmesi)); color: var(--crema); font: 700 1rem var(--f-body); padding: .85rem 1.5rem; border-radius: 999px; cursor: pointer; box-shadow: 0 0 20px rgba(232,191,99,.35); }
+.mz-res .carta-navidad { width: 100%; max-height: none; overflow: visible; animation: none; }
+.mz-res .carta-navidad.despliega { transform-origin: 50% 0; animation: despliega 1.1s cubic-bezier(.2,.8,.3,1) both; }
+.mz-res .polaroid { margin: .2rem auto .4rem; max-width: 78%; transform: rotate(-2deg); }
+.mz-res .polaroid img { aspect-ratio: 3 / 4; object-position: 50% 40%; }
+@media (prefers-reduced-motion: reduce) { .mz-carta, .mz-carta.vuela { transition: opacity .2s; } .mz-chiste { animation-duration: 2.2s; } }
 </style>
 
 <canvas id="nieve" aria-hidden="true"></canvas>
@@ -986,6 +1067,27 @@ body.en-candado { overflow: hidden; }
   <div class="ck-barra" id="ck-barra"><button class="ck-abrir" id="ck-abrir" type="button">Intentar abrir el cofre 🔓</button></div>
 </div>
 
+<div class="mz-pantalla" id="mazo" hidden role="dialog" aria-modal="true" aria-labelledby="mz-titulo">
+  <div class="mz-col">
+    <div class="t-top">
+      <button class="t-volver" id="mz-volver" type="button">← Volver al calendario</button>
+      <span class="t-cuenta" id="mz-cuenta"></span>
+    </div>
+    <div class="t-head">
+      <h2 id="mz-titulo"></h2>
+      <div class="mz-barra" aria-hidden="true"><i id="mz-barra"></i></div>
+    </div>
+    <div id="mz-juego">
+      <div class="mz-mazo" id="mz-mazo" aria-live="polite"></div>
+      <div class="mz-botones" style="margin-top:1.3rem">
+        <button class="mz-btn izq" id="mz-izq" type="button"></button>
+        <button class="mz-btn der" id="mz-der" type="button"></button>
+      </div>
+    </div>
+    <div class="mz-res" id="mz-res" hidden></div>
+  </div>
+</div>
+
 <script>
 /* ================================================================
    ✏️  EDITA AQUÍ  — todo lo personal está en este bloque
@@ -1174,7 +1276,50 @@ Un futuro sin ti simplemente no existe en mi mente ni en mis planes. Desde que e
 Gracias por ser mi hogar, por iluminar mis días con tu sonrisa y por dejarme amarte de esta manera tan inmensa. Hoy, en este día 8 y en cada uno de los días que nos quedan por vivir, te vuelvo a elegir sin dudarlo ni un segundo.`,
     despedida: "Te amo con toda mi alma",
   },
-  /* 9 */ { titulo: "Vale por un masaje", texto: "Quince minutos, sin mirar el reloj.", vale: "Vale por un masaje\nde 15 minutos (o más)" },
+  /* 9 */ {
+    // Cartas tipo Tinder: izquierda = él, derecha = ella. Al terminar: confeti, resumen y carta (titulo, texto y despedida de abajo).
+    cartas: {
+      titulo: "Día 9: ¿Quién es más <em>probable que</em>…? 🃏✨",
+      izq: "Renato",
+      der: "Stephanie",
+      foto: "fotos/dia9.jpg",
+      pie: "Mi princesa bajo la lluvia",
+      veredicto: "Veredicto oficial: hacemos el equipo perfecto ❤️",
+      emojis: ["🍽️", "💋", "😴", "🤗", "😂", "📅", "👶", "❤️", "🥺", "🧦", "😏", "🧼", "👑", "💭", "🍼"],
+      preguntas: [
+        "¿Quién es más mañoso/a con la comida?",
+        "¿Quién estaba más nervioso/a antes de darnos el beso?",
+        "¿Quién es más probable que se quede dormido/a viendo una película?",
+        "¿Quién es más regalón/a y pide más abrazos?",
+        "¿Quién se ríe primero en un momento serio?",
+        "¿Quién tiene mejor memoria para las fechas y detalles?",
+        "¿Quién va a consentir más a nuestros 5 hijos en el futuro?",
+        "¿Quién dice «te amo» más veces al día?",
+        "¿Quién es más regalón/a?",
+        "¿Quién es más cochino/a (de suciedad)?",
+        "¿Quién es más cochino/a (de lo otro) 😏?",
+        "¿Quién es más limpio/a?",
+        "¿Quién es la mejor polola? (tú 😌)",
+        "¿Quién extraña más al otro cuando pasamos un par de días sin vernos?",
+        "¿Quién será la mejor mamá del mundo?",
+      ],
+      chistes: [
+        "¡Jajaja totalmente cierto! 😂",
+        "Mmm sospechoso, pero válido 👀",
+        "No tengo pruebas pero tampoco dudas ❤️",
+        "Eso lo sabíamos todos 🤭",
+        "Me declaro culpable 🙈",
+        "¡Lo sabía! 😎",
+      ],
+    },
+    titulo: "Para mi princesa",
+    texto: `Este es un juego que se me ocurrió para reírnos un rato y ver cómo nos vemos el uno al otro… Ojalá que en la pregunta del «más ordenado» me hayas puesto a mí, jeje (más te vale, porque sabes que es verdad).
+
+Más allá de cada tarjeta que acabas de deslizar, me encanta darme cuenta de lo bien que nos complementamos en todo: en nuestras tallas del día a día, en cómo nos cuidamos, en las cosas en las que somos iguales y hasta en las que somos completamente distintos. Contigo hasta lo más simple se vuelve mi momento favorito del día.
+
+Te amo, mi princesa, y te amaré hasta que mi alma no dé más; e incluso cuando ya no dé más, te amaré igual, porque lo que siento por ti va mucho más allá de todo. Eres todo para mí, hoy y siempre.`,
+    despedida: "Te amo infinito",
+  },
   /* 10 */ { titulo: "Lo que más me gusta de nosotros", texto: "Escribe aquí algo que hacen juntos y que te encanta." },
   /* 11 */ { titulo: "Plan de hoy", texto: "Esta noche te paso a buscar. Ponte zapatillas cómodas." },
   /* 12 */ { titulo: "Una foto", texto: "Mira la foto que te mandé por WhatsApp hoy. Es mi favorita de los dos." },
@@ -1272,7 +1417,7 @@ function abrir(n, boton) {
   boton.classList.add("abierta"); boton.classList.remove("hoy");
   if (!yaAbierta) chispas(boton);
   const d = DIAS[n - 1] || {};
-  setTimeout(() => d.rompecabezas ? abrirPuzzle(n, d) : d.trivia ? trivia(n) : d.regalo ? abrirRegalo(n) : d.candado ? abrirCandado(n) : mostrar(n), yaAbierta ? 0 : 650);
+  setTimeout(() => d.rompecabezas ? abrirPuzzle(n, d) : d.trivia ? trivia(n) : d.regalo ? abrirRegalo(n) : d.candado ? abrirCandado(n) : d.cartas ? abrirMazo(n) : mostrar(n), yaAbierta ? 0 : 650);
 }
 
 const velo = document.getElementById("velo");
@@ -1729,7 +1874,7 @@ document.getElementById("cerrar").addEventListener("click", cerrar);
 velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!ckEl.hidden) cerrarCandado(); else if (!regaloEl.hidden) cerrarRegalo(); else if (!triviaEl.hidden) cerrarTrivia(); else if (!navidad.hidden) cerrarNavidad(); else if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar(); else if (!pz.hidden) cerrarPuzzle();
+  if (!mzEl.hidden) cerrarMazo(); else if (!ckEl.hidden) cerrarCandado(); else if (!regaloEl.hidden) cerrarRegalo(); else if (!triviaEl.hidden) cerrarTrivia(); else if (!navidad.hidden) cerrarNavidad(); else if (!recuerdo.hidden) cerrarRecuerdo(); else if (!velo.hidden) cerrar(); else if (!pz.hidden) cerrarPuzzle();
 });
 window.addEventListener("hashchange", () => location.reload());
 
@@ -2631,6 +2776,137 @@ function cerrarCandado() {
 }
 $k("ck-volver").addEventListener("click", cerrarCandado);
 $k("ck-abrir").addEventListener("click", intentarAbrir);
+
+/* ================================================================
+   ¿Quién es más probable que...? (día 9): cartas que se deslizan a izquierda (él) o derecha (ella).
+   ================================================================ */
+const mzEl = document.getElementById("mazo");
+const $m = (id) => document.getElementById(id);
+let MZ = null;
+function guardarMazo() { try { const p = JSON.parse(localStorage.getItem("adviento-mazo") || "{}"); p[MZ.n] = MZ.votos; localStorage.setItem("adviento-mazo", JSON.stringify(p)); } catch (e) {} }
+function abrirMazo(n) {
+  const d = DIAS[n - 1], M = d.cartas;
+  ultimoFoco = document.activeElement;
+  document.body.classList.add("en-mazo");
+  mzEl.hidden = false;
+  $m("mz-titulo").innerHTML = M.titulo;
+  $m("mz-izq").textContent = "👈 " + M.izq;
+  $m("mz-der").textContent = M.der + " 👉";
+  let votos = [];
+  try { votos = JSON.parse(localStorage.getItem("adviento-mazo") || "{}")[n] || []; } catch (e) {}
+  if (votos.length > M.preguntas.length) votos = [];
+  MZ = { n, d, M, votos, chiste: 0, ocupado: false };
+  if (votos.length === M.preguntas.length) resultadoMazo(false); else armarMazo();
+  mzEl.scrollTop = 0;
+  $m("mz-volver").focus({ preventScroll: true });
+}
+function armarMazo() {
+  const { M, votos } = MZ, i = votos.length, total = M.preguntas.length;
+  $m("mz-juego").hidden = false; $m("mz-res").hidden = true;
+  $m("mz-cuenta").textContent = `Carta ${Math.min(i + 1, total)} de ${total}`;
+  $m("mz-barra").style.width = (i / total * 100) + "%";
+  $m("mz-izq").disabled = $m("mz-der").disabled = false;
+  const mazo = $m("mz-mazo"); mazo.innerHTML = "";
+  // Las cartas de abajo se ven asomando (efecto de profundidad)
+  for (let k = Math.min(i + 2, total - 1); k >= i; k--) {
+    const prof = k - i, c = document.createElement("div");
+    c.className = "mz-carta" + (prof ? " atras" : "");
+    c.style.transform = `translateY(${prof * 14}px) scale(${1 - prof * .05})`;
+    c.style.zIndex = 10 - prof;
+    if (prof) c.style.filter = `brightness(${1 - prof * .12})`;
+    c.innerHTML = `<div class="mz-cara"><span class="mz-sello izq">👈 ${M.izq}</span><span class="mz-sello der">${M.der} 👉</span>
+      <span class="mz-num">Carta ${k + 1} de ${total}</span><span class="mz-emo">${M.emojis[k % M.emojis.length]}</span>
+      <p class="mz-preg"></p><span class="mz-ayuda">Desliza ← ${M.izq} · ${M.der} →</span></div>`;
+    c.querySelector(".mz-preg").textContent = M.preguntas[k];
+    if (!prof) arrastrable(c);
+    mazo.appendChild(c);
+  }
+  MZ.ocupado = false;
+}
+function arrastrable(c) {
+  const izq = c.querySelector(".mz-sello.izq"), der = c.querySelector(".mz-sello.der");
+  let x0 = 0, y0 = 0, dx = 0, dy = 0, id = null;
+  const pintar = () => {
+    c.style.transform = `translate(${dx}px, ${dy * .3}px) rotate(${dx / 14}deg)`;
+    const k = Math.min(1, Math.abs(dx) / 90);
+    izq.style.opacity = dx < 0 ? k : 0; der.style.opacity = dx > 0 ? k : 0;
+  };
+  c.addEventListener("pointerdown", e => { if (MZ.ocupado) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; c.setPointerCapture(id); c.classList.add("arrastra"); });
+  c.addEventListener("pointermove", e => { if (e.pointerId !== id) return; dx = e.clientX - x0; dy = e.clientY - y0; pintar(); });
+  const soltar = e => {
+    if (e.pointerId !== id) return; id = null; c.classList.remove("arrastra");
+    const lim = Math.min(110, c.offsetWidth * .3);
+    if (Math.abs(dx) > lim) votarMazo(dx < 0 ? "r" : "s");
+    else { dx = dy = 0; c.style.transform = ""; izq.style.opacity = der.style.opacity = 0; }
+  };
+  c.addEventListener("pointerup", soltar); c.addEventListener("pointercancel", soltar);
+}
+function votarMazo(lado) {
+  if (MZ.ocupado) return; MZ.ocupado = true;
+  $m("mz-izq").disabled = $m("mz-der").disabled = true;
+  const c = $m("mz-mazo").querySelector(".mz-carta:not(.atras)");
+  if (c) {
+    c.querySelector(".mz-sello." + (lado === "r" ? "izq" : "der")).style.opacity = 1;
+    c.classList.remove("arrastra"); c.classList.add("vuela");
+    const s = lado === "r" ? -1 : 1;
+    c.style.transform = `translate(${s * innerWidth}px, -40px) rotate(${s * 35}deg)`;
+  }
+  MZ.votos.push(lado); guardarMazo();
+  const frases = MZ.M.chistes, t = document.createElement("div");
+  t.className = "mz-chiste"; t.setAttribute("role", "status");
+  t.textContent = frases[MZ.chiste++ % frases.length];
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+  setTimeout(() => MZ.votos.length === MZ.M.preguntas.length ? resultadoMazo(true) : armarMazo(), 480);
+}
+function resultadoMazo(animar) {
+  const { M, d, votos } = MZ, total = M.preguntas.length;
+  const r = votos.filter(v => v === "r").length, s = total - r;
+  $m("mz-juego").hidden = true;
+  $m("mz-cuenta").textContent = "¡Mazo completo!";
+  $m("mz-barra").style.width = "100%";
+  const res = $m("mz-res");
+  res.innerHTML = `<div class="mz-veredicto"><h3>${M.veredicto}</h3>
+      <div class="mz-marcador"><div class="r"><b>${r}</b><span>${M.izq}</span></div><span class="vs">vs</span><div class="s"><b>${s}</b><span>${M.der}</span></div></div>
+      <ul class="mz-lista"></ul></div>
+    <button class="mz-abrir" type="button">Abrir tu carta navideña 💌</button>
+    <div class="mz-carta-fin"></div>
+    <button class="t-otra" type="button">Jugar otra vez</button>`;
+  const ul = res.querySelector(".mz-lista");
+  M.preguntas.forEach((p, i) => {
+    const li = document.createElement("li"), sp = document.createElement("span"), em = document.createElement("em");
+    sp.textContent = p; em.className = votos[i]; em.textContent = votos[i] === "r" ? M.izq : M.der;
+    li.append(sp, em); ul.appendChild(li);
+  });
+  const fin = res.querySelector(".mz-carta-fin"), boton = res.querySelector(".mz-abrir");
+  boton.addEventListener("click", () => {
+    boton.hidden = true;
+    const acebos = [...document.querySelectorAll("#navidad .acebo")].map(a => a.outerHTML).join("");
+    fin.innerHTML = `<div class="carta-navidad despliega"><div class="nav-papel">${acebos}
+      <p class="nav-tit"></p><figure class="polaroid" hidden><img alt=""><figcaption></figcaption></figure>
+      <div class="cuerpo"></div><p class="despedida"></p><span class="firma"></span></div></div>`;
+    fin.querySelector(".nav-tit").textContent = d.titulo || "";
+    if (M.foto) { const f = fin.querySelector(".polaroid"); f.hidden = false; f.querySelector("img").src = M.foto; f.querySelector("img").alt = M.pie || "Foto de ella"; f.querySelector("figcaption").textContent = M.pie || ""; }
+    for (const parrafo of (d.texto || "").split(/\n\s*\n/)) { const p = document.createElement("p"); p.textContent = parrafo; fin.querySelector(".cuerpo").appendChild(p); }
+    const desp = fin.querySelector(".despedida"); desp.textContent = d.despedida || ""; desp.hidden = !d.despedida;
+    fin.querySelector(".firma").textContent = FIRMA;
+    fin.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  res.querySelector(".t-otra").addEventListener("click", () => { MZ.votos = []; guardarMazo(); mzEl.scrollTop = 0; armarMazo(); });
+  res.hidden = false;
+  if (animar) { ganados.add(MZ.n); try { localStorage.setItem("adviento-juegos", JSON.stringify([...ganados])); } catch (e) {} confeti(); confetiCorazones(); }
+}
+function cerrarMazo() {
+  mzEl.hidden = true;
+  document.body.classList.remove("en-mazo");
+  if (ultimoFoco) ultimoFoco.focus();
+}
+$m("mz-volver").addEventListener("click", cerrarMazo);
+$m("mz-izq").addEventListener("click", () => votarMazo("r"));
+$m("mz-der").addEventListener("click", () => votarMazo("s"));
+document.addEventListener("keydown", e => {
+  if (mzEl.hidden || MZ.ocupado || !$m("mz-res").hidden) return;
+  if (e.key === "ArrowLeft") votarMazo("r"); else if (e.key === "ArrowRight") votarMazo("s");
+});
 
 estado(); pintar();
 </script>
