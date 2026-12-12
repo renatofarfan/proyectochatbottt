@@ -1323,7 +1323,7 @@ Te amo, mi princesa, y te amaré hasta que mi alma no dé más; e incluso cuando
   /* 10 */ {
     titulo: "Día 10: Tiro al Blanco de Cupido 💘✨",
     texto: "Hoy te toca apuntar, mi amor. Revienta los 6 globos de corazón con la resortera de Cupido y arma la frase secreta… al final te espera una sorpresa.",
-    link: { texto: "🎯 Jugar ahora", url: "dia10.html" },
+    link: { texto: "🎯 Jugar ahora", url: "dia10.html", dentro: true },
     despedida: "Te amo",
   },
   /* 11 */ { titulo: "Plan de hoy", texto: "Esta noche te paso a buscar. Ponte zapatillas cómodas." },
@@ -1444,6 +1444,7 @@ function mostrar(n) {
   if (d.link) {
     const p = document.createElement("p"), a = document.createElement("a");
     a.href = d.link.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = d.link.texto;
+    if (d.link.dentro) a.onclick = (e) => { e.preventDefault(); abrirJuegoPagina(d.link.url); };
     p.appendChild(a); t.appendChild(p);
   }
   const v = document.getElementById("c-vale");
@@ -2914,4 +2915,16 @@ document.addEventListener("keydown", e => {
 });
 
 estado(); pintar();
+
+function abrirJuegoPagina(url) {
+  const o = document.createElement("div");
+  o.style.cssText = "position:fixed;inset:0;z-index:99999;background:#14030a";
+  const fr = document.createElement("iframe");
+  fr.src = url; fr.style.cssText = "width:100%;height:100%;border:0;display:block";
+  const x = document.createElement("button");
+  x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Cerrar juego");
+  x.style.cssText = "position:absolute;top:calc(env(safe-area-inset-top) + 6px);right:8px;width:36px;height:36px;border-radius:50%;border:1px solid #f0c86e;background:rgba(42,8,18,.85);color:#ffe7a6;font:700 16px sans-serif;z-index:2";
+  x.onclick = () => { o.remove(); document.body.style.overflow = ""; };
+  o.append(fr, x); document.body.appendChild(o); document.body.style.overflow = "hidden";
+}
 </script>
