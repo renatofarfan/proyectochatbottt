@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a0812">
+<title>Día 12: Nuestra Pastelería Navideña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Figtree:wght@500;700;800&family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Figtree,system-ui,sans-serif;color:#fbeedd;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+  background:radial-gradient(ellipse at 50% 0%,#6a1629,#2a0812 55%,#14030a);height:100dvh;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+header,main{position:relative;z-index:1}
+h1{font-family:"Playfair Display",serif;font-size:clamp(17px,5vw,25px);text-align:center;
+  background:linear-gradient(90deg,#f7d98b,#fff3c9,#d9a640);-webkit-background-clip:text;background-clip:text;color:transparent}
+#steps{display:flex;justify-content:center;align-items:center;gap:6px;margin:6px 0 8px;font:700 11px Figtree}
+#steps span{padding:4px 10px;border-radius:20px;border:1.5px solid rgba(240,200,110,.5);color:#e8cf9c;transition:all .3s}
+#steps span.on{background:linear-gradient(90deg,#f7d98b,#d9a640);color:#3a0a14;border-color:#ffd56b;box-shadow:0 0 12px rgba(255,213,107,.5)}
+#steps span.ok{background:rgba(255,213,107,.18);color:#ffe39a}
+#steps i{width:14px;height:2px;background:rgba(240,200,110,.5)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;max-width:480px;width:100%;margin:0 auto}
+.screen{display:none;flex:1;min-height:0;flex-direction:column}.screen.on{display:flex}
+.panel{background:linear-gradient(180deg,#f6e6c8,#ead3a6);border-radius:18px;border:2px solid #d9a640;color:#4a1420;
+  box-shadow:0 0 0 4px rgba(217,166,64,.15),0 12px 30px rgba(0,0,0,.45)}
+/* Paso 1 */
+#s1 .panel{padding:12px;display:flex;flex-direction:column;flex:1;min-height:0}
+#s1 h2,.lbl{font:800 13px Figtree;letter-spacing:.5px;color:#8e1b31;text-align:center}
+#doughs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
+.dough{border:2px solid transparent;border-radius:14px;background:#fffaf0;padding:7px 2px;font:700 10.5px Figtree;color:#4a1420;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.dough b{width:34px;height:34px;border-radius:50%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.25),inset 3px 3px 5px rgba(255,255,255,.35)}
+.dough.on{border-color:#c8902e;background:#fff3d6;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(232,178,74,.35),0 5px 10px rgba(0,0,0,.2)}
+#stage1{flex:1;min-height:180px;position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(#5a3a22,#3e2614)}
+#stage1 canvas{position:absolute;inset:0;width:100%;height:100%}
+.big{display:block;width:100%;margin-top:10px;height:56px;border:0;border-radius:28px;font:800 17px Figtree;color:#fff;
+  background:radial-gradient(circle at 50% 25%,#ff7a90,#d4163a 55%,#8a0a1e);border:3px solid #ffd56b;box-shadow:0 5px 0 #6b0716,0 0 18px rgba(255,94,120,.5)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #6b0716}
+.big:disabled{opacity:.5}
+.gold{background:linear-gradient(135deg,#fff3c9,#f0c86e 40%,#c8902e);color:#4a1420;box-shadow:0 5px 0 #8a6114,0 0 22px rgba(255,213,107,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 5px 0 #8a6114,0 0 36px rgba(255,213,107,1)}}
+/* Paso 2 */
+#tabs{display:flex;gap:6px;margin-bottom:6px}
+#tabs button{flex:1;height:38px;border-radius:12px 12px 4px 4px;border:1.5px solid rgba(240,200,110,.6);background:rgba(255,243,214,.08);color:#ffe7c2;font:700 12px Figtree;position:relative}
+#tabs button.on{background:linear-gradient(#f6e6c8,#ead3a6);color:#8e1b31;border-color:#d9a640}
+#tabs button.done::after{content:"✓";position:absolute;top:-6px;right:-4px;width:17px;height:17px;border-radius:50%;background:#2f7a4f;color:#fff;font-size:11px;line-height:17px}
+#board{flex:1;min-height:200px;position:relative;border-radius:16px;overflow:hidden;border:2px solid #d9a640;
+  background:repeating-linear-gradient(90deg,#e9cfa2 0 38px,#e2c493 38px 40px),linear-gradient(#ecd4a8,#dcbb85)}
+#board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#tools{margin-top:7px;padding:7px 8px 8px}
+#cats{display:flex;gap:5px;margin-bottom:6px}
+#cats button{flex:1;height:32px;border-radius:10px;border:0;background:rgba(142,27,49,.1);color:#8e1b31;font:800 11.5px Figtree}
+#cats button.on{background:#8e1b31;color:#fff3c9}
+.row{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{display:none}
+.tool{flex:0 0 auto;min-width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:#fffaf0;display:grid;place-items:center;font-size:22px;color:#4a1420;box-shadow:0 2px 4px rgba(0,0,0,.15);padding:0 4px}
+.tool.on{border-color:#d4163a;box-shadow:0 0 0 2px rgba(212,22,58,.25)}
+.tool small{font:800 10px Figtree;display:block}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
+#sizes{display:flex;gap:6px;margin-top:4px;align-items:center}
+#sizes span{font:800 11px Figtree;color:#8e1b31}
+#sizes button{flex:1;height:32px;border-radius:10px;border:2px solid transparent;background:#fffaf0;font:700 11px Figtree;color:#4a1420;display:flex;align-items:center;justify-content:center;gap:5px}
+#sizes button i{background:#4a1420;border-radius:50%;display:inline-block}
+#sizes button.on{border-color:#d4163a}
+#ctrl{display:flex;gap:6px;margin-top:7px}
+#ctrl button{flex:1;height:40px;border-radius:12px;border:0;font:800 12px Figtree;background:#fffaf0;color:#8e1b31;box-shadow:0 3px 0 #c9a46a}
+#ctrl button:active{transform:translateY(2px);box-shadow:0 1px 0 #c9a46a}
+#ctrl #next{background:#8e1b31;color:#fff3c9;box-shadow:0 3px 0 #5c0f1f}
+#finish{display:none}#finish.show{display:block}
+#oven-msg{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:800 14px Figtree;color:#fff3c9;text-shadow:0 2px 4px #000}
+/* Final */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+#win{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;background:rgba(20,3,9,.82);backdrop-filter:blur(4px);
+  padding:calc(env(safe-area-inset-top) + 20px) 16px 50px}
+#win.show{display:block;animation:fade .7s}
+@keyframes fade{from{opacity:0}}
+.wrap{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.tray{position:relative;margin-top:14px;padding:16px 12px 16px;border-radius:18px;background:linear-gradient(#e9cfa2,#d4b27a);border:3px solid #d9a640;
+  box-shadow:0 0 0 6px rgba(217,166,64,.18),0 14px 34px rgba(0,0,0,.5);animation:pop .8s cubic-bezier(.2,1.3,.4,1) both}
+.tray h3{font:700 26px "Dancing Script",cursive;color:#8e1b31;text-align:left;padding-left:8px;margin-bottom:8px}
+#finalTray{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#finalTray canvas{width:100%;aspect-ratio:1;display:block}
+.seal{position:absolute;right:-10px;top:-26px;transform:rotate(12deg);width:84px;height:84px;font-size:8.5px!important;border-radius:50%;
+  background:radial-gradient(#d4163a,#8a0a1e);border:3px dashed #ffd56b;color:#fff3c9;display:grid;place-items:center;text-align:center;font:800 10px/1.25 Figtree;padding:10px;
+  box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.coupon{position:relative;padding:20px 18px;border-radius:14px;background:linear-gradient(135deg,#fff3c9,#f0c86e 45%,#d9a640);color:#4a1420;
+  border:3px dashed #8e1b31;outline:4px solid #f0c86e;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:pop .8s .2s cubic-bezier(.2,1.3,.4,1) both}
+.coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#2a0812}
+.coupon::before{left:-16px}.coupon::after{right:-16px}
+.coupon .sc{position:absolute;top:-17px;left:18px;font-size:24px;background:#2a0812;border-radius:50%;padding:0 3px}
+.coupon h4{font:800 15px Figtree;letter-spacing:.5px;color:#8e1b31;margin-bottom:6px}
+.coupon p{font:500 15px/1.5 Lora,serif}
+.card{padding:22px 20px;border-radius:18px;background:linear-gradient(160deg,#fff8ea,#f6e3c4);color:#4a1420;border:2px solid #d9a640;position:relative;
+  box-shadow:0 0 0 6px rgba(217,166,64,.18),0 14px 40px rgba(0,0,0,.5);animation:pop .8s .4s cubic-bezier(.2,1.3,.4,1) both}
+.card::before{content:"🎄";position:absolute;top:-18px;left:16px;font-size:30px}.card::after{content:"🍪";position:absolute;top:-16px;right:16px;font-size:28px}
+.card h2{font:700 30px "Dancing Script",cursive;color:#8e1b31;text-align:center;margin-bottom:8px}
+.card p{font:16px/1.65 Lora,serif}
+.card .f{text-align:right;font:700 25px "Dancing Script",cursive;margin-top:12px;color:#8e1b31}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.again{display:block;margin:4px auto 0;padding:11px 22px;border-radius:30px;border:1px solid #f0c86e;background:transparent;color:#ffe7a6;font:600 14px Figtree}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <h1>Día 12: Nuestra Pastelería Navideña 🍪🎄</h1>
+  <div id="steps"><span id="st1" class="on">1 · Masa</span><i></i><span id="st2">2 · Decorar</span><i></i><span id="st3">3 · Sorpresa</span></div>
+</header>
+<main>
+  <section class="screen on" id="s1">
+    <div class="panel">
+      <h2>Elige la masa de nuestras galletas</h2>
+      <div id="doughs"></div>
+      <div id="stage1"><canvas id="c1"></canvas><div id="oven-msg"></div></div>
+      <button class="big" id="bake">Hornear galletas 🔥</button>
+    </div>
+  </section>
+  <section class="screen" id="s2">
+    <div id="tabs"><button data-i="0" class="on">1. Corazón ❤️</button><button data-i="1">2. Árbol 🎄</button><button data-i="2">3. Jengibre ⛄</button></div>
+    <div id="board"><canvas id="c2"></canvas></div>
+    <div id="tools" class="panel">
+      <div id="cats"><button data-c="glaze" class="on">🖌️ Glaseado</button><button data-c="top">🍬 Toppings</button><button data-c="face">😊 Caritas</button></div>
+      <div class="row" id="toolrow"></div>
+      <div id="sizes"><span>Boquilla:</span><button data-s="0"><i style="width:4px;height:4px"></i>Fino</button><button data-s="1" class="on"><i style="width:8px;height:8px"></i>Medio</button><button data-s="2"><i style="width:13px;height:13px"></i>Grueso</button></div>
+      <div id="ctrl"><button id="undo">Deshacer ↩️</button><button id="clear">Limpiar 🗑️</button><button id="next">Siguiente ➡️</button></div>
+    </div>
+    <button class="big gold" id="finish">¡Terminar bandeja y ver sorpresa! 🎁✨</button>
+  </section>
+</main>
+<canvas id="fx"></canvas>
+<div id="win"><div class="wrap">
+  <div class="tray"><h3>Nuestra bandeja 🍪</h3><div id="finalTray"></div><div class="seal">EDICIÓN LIMITADA<br>Hechas con amor ❤️</div></div>
+  <div class="coupon"><span class="sc">✂️</span><h4>🎟️ CUPÓN OFICIAL DE NAVIDAD</h4>
+    <p>Válido para que hagamos estas mismas galletas juntos en la vida real para Navidad (yo pongo los ingredientes y tú el talento artístico 👩‍🍳🎄)</p></div>
+  <div class="card"><h2>Para mi pastelera favorita</h2>
+    <p>QUE BONITA TU GALLETITAAAAA AMOR, hay que hacerla sí o sí 🥸 y nos las comemos todas nosotros nomás.</p><br>
+    <p>Perdón por tenerte tardecito los días, pero no quería entregarte cualquier cosa, quería que fuera con amor y dedicación, como siempre ha sido todo en esta relación hermosa. Te amo con mi vida y gracias por hacerme feliz, amor.</p>
+    <div class="f">Te amo ❤️</div></div>
+  <button class="again" id="again">Hornear otra bandeja ↺</button>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const DPR=()=>Math.min(window.devicePixelRatio||1,3);
+/* ---------- Masas ---------- */
+const DOUGHS=[
+  {n:"Jengibre clásico",c:"#b8743a",d:"#7a4420",sp:"#5a2e12"},
+  {n:"Vainilla dorada",c:"#f0cf8a",d:"#c99444",sp:"#a8732e"},
+  {n:"Chocolate intenso",c:"#6b3a24",d:"#3e1f10",sp:"#24100a"},
+  {n:"Red Velvet",c:"#a8243a",d:"#6e1222",sp:"#fff1e0"}];
+let dough=0,bake=0; // bake 0=cruda,1=horneada
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+function doughColors(b=bake){const D=DOUGHS[dough];return{c:mix(mix(D.c,"#fff4e0",.35),D.c,b),d:D.d,sp:D.sp}}
+DOUGHS.forEach((D,i)=>{const b=document.createElement('button');b.className='dough'+(i?'':' on');b.innerHTML=`<b style="background:${D.c}"></b>${D.n}`;
+  b.onclick=()=>{if(baking)return;dough=i;document.querySelectorAll('.dough').forEach((x,j)=>x.classList.toggle('on',j==i));};$('doughs').appendChild(b)});
+/* ---------- Formas (en caja 0..100) ---------- */
+function shapePath(k){const p=new Path2D();
+  if(k==0){p.moveTo(50,90);p.bezierCurveTo(12,64,2,40,10,24);p.bezierCurveTo(19,6,42,6,50,24);p.bezierCurveTo(58,6,81,6,90,24);p.bezierCurveTo(98,40,88,64,50,90);}
+  else if(k==1){p.moveTo(50,4);p.lineTo(70,30);p.lineTo(62,30);p.lineTo(80,52);p.lineTo(70,52);p.lineTo(90,76);p.lineTo(57,76);p.lineTo(57,94);p.lineTo(43,94);p.lineTo(43,76);p.lineTo(10,76);p.lineTo(30,52);p.lineTo(20,52);p.lineTo(38,30);p.lineTo(30,30);p.closePath();}
+  else{p.arc(50,20,15,0,Math.PI*2);p.moveTo(38,32);p.lineTo(62,32);p.quadraticCurveTo(88,30,92,42);p.quadraticCurveTo(94,50,84,50);p.lineTo(66,48);p.lineTo(70,66);
+    p.lineTo(82,86);p.quadraticCurveTo(84,96,72,95);p.lineTo(56,76);p.lineTo(44,76);p.lineTo(28,95);p.quadraticCurveTo(16,96,18,86);p.lineTo(30,66);p.lineTo(34,48);p.lineTo(16,50);
+    p.quadraticCurveTo(6,50,8,42);p.quadraticCurveTo(12,30,38,32);p.closePath();}
+  return p}
+const SHAPES=[0,1,2].map(shapePath);
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
+function drawCookieBase(c,k,b=bake){const col=doughColors(b);c.save();
+  c.save();c.translate(2.5,3.5);c.fillStyle="rgba(0,0,0,.25)";c.fill(SHAPES[k]);c.restore();
+  const g=c.createRadialGradient(40,35,5,50,50,62);g.addColorStop(0,col.c);g.addColorStop(1,mix(DOUGHS[dough].c,DOUGHS[dough].d,.35+.4*b));
+  c.fillStyle=g;c.fill(SHAPES[k]);c.lineWidth=2.2;c.strokeStyle=mix(DOUGHS[dough].c,DOUGHS[dough].d,.5+.5*b);c.stroke(SHAPES[k]);
+  c.save();c.clip(SHAPES[k]);const r=rng(7+k*31);c.fillStyle=col.sp;
+  for(let i=0;i<70;i++){c.globalAlpha=.25+r()*.35;c.beginPath();c.arc(r()*100,r()*100,.4+r()*.9,0,7);c.fill()}
+  c.globalAlpha=.15;c.strokeStyle="#fff";c.lineWidth=5;c.stroke(SHAPES[k]);c.restore();c.restore();}
+/* ---------- Paso 1: horno ---------- */
+const c1=$('c1'),x1=c1.getContext('2d');let baking=false,ovenT=0,steamT=0,shine=0;
+function size1(){const r=c1.getBoundingClientRect();c1.width=r.width*DPR();c1.height=r.height*DPR();}
+function draw1(){const W=c1.width/DPR(),H=c1.height/DPR();x1.setTransform(DPR(),0,0,DPR(),0,0);x1.clearRect(0,0,W,H);
+  // horno
+  const ow=Math.min(W*.86,340),oh=Math.min(H*.8,230),ox=(W-ow)/2,oy=(H-oh)/2-6;
+  x1.fillStyle="#2b1a10";rr(x1,ox,oy,ow,oh,18);x1.fill();x1.strokeStyle="#d9a640";x1.lineWidth=3;x1.stroke();
+  const ix=ox+14,iy=oy+30,iw=ow-28,ih=oh-46;
+  const heat=Math.sin(Math.min(1,ovenT)*Math.PI);
+  const gg=x1.createLinearGradient(0,iy,0,iy+ih);gg.addColorStop(0,`rgba(255,${120+60*heat},40,${.25+.6*heat})`);gg.addColorStop(1,"#120804");x1.fillStyle=gg;rr(x1,ix,iy,iw,ih,10);x1.fill();
+  for(let i=0;i<4;i++){x1.fillStyle=i==0?"#ffd56b":"#7a4a28";x1.beginPath();x1.arc(ox+24+i*22,oy+15,6,0,7);x1.fill()}
+  x1.fillStyle=heat>.05?"#ff4d1a":"#5a2a10";x1.beginPath();x1.arc(ox+ow-22,oy+15,5,0,7);x1.fill();
+  // resistencias
+  x1.strokeStyle=`rgba(255,${80+120*heat},40,${.4+.6*heat})`;x1.lineWidth=3;x1.beginPath();
+  for(let i=0;i<=20;i++){const xx=ix+10+(iw-20)*i/20;x1.lineTo(xx,iy+ih-8+(i%2?-4:0))}x1.stroke();
+  // bandeja con galletas: entra (t 0..0.25), hornea, sale (0.75..1)
+  let tx=0;const t=ovenT;if(baking&&t<.2)tx=1-t/.2;
+  const s=Math.min(iw/3.4,ih*.7),ty=iy+ih-s-12;
+  x1.fillStyle="#9aa3ad";rr(x1,ix+6+tx*W,ty+s-4,iw-12,8,4);x1.fill();
+  const bk=baking?Math.min(1,Math.max(0,(t-.2)/.55)):bake;
+  for(let k=0;k<3;k++){x1.save();x1.translate(ix+6+tx*W+(iw-12)/3*k+((iw-12)/3-s)/2,ty);x1.scale(s/100,s/100);drawCookieBase(x1,k,bk);x1.restore();}
+  // vidrio de la puerta
+  x1.fillStyle="rgba(255,240,220,.06)";rr(x1,ix,iy,iw,ih,10);x1.fill();
+  // vapor y brillo
+  if(steamT>0){for(let i=0;i<6;i++){const sx=ix+iw*(.15+i*.14),a=Math.max(0,1-steamT);x1.strokeStyle=`rgba(255,255,255,${.5*a})`;x1.lineWidth=4;x1.lineCap="round";x1.beginPath();
+    for(let j=0;j<10;j++){x1.lineTo(sx+Math.sin(j*.9+steamT*8+i)*6,ty-4-j*5-steamT*30)}x1.stroke()}}
+  if(shine>0){x1.fillStyle=`rgba(255,230,150,${shine})`;for(let i=0;i<12;i++){const a=i/12*7+performance.now()/400;star(x1,W/2+Math.cos(a)*ow*.42,ty+s/2+Math.sin(a)*s*.7,5)}}}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function star(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=i*Math.PI/5-Math.PI/2;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+$('bake').onclick=()=>{if(baking)return;baking=true;$('bake').disabled=true;bake=0;const t0=performance.now();const msg=$('oven-msg');
+  (function step(n){ovenT=(n-t0)/3600;msg.textContent=ovenT<.2?"Entrando al horno… 🔥":ovenT<.75?"Dorándose… huele riquísimo 😋":"¡Listas! ✨";
+    if(ovenT>=.75){steamT=(ovenT-.75)*2.5;shine=Math.min(1,(ovenT-.75)*4)}
+    if(ovenT<1.15)requestAnimationFrame(step);else{bake=1;baking=false;setTimeout(goStep2,250)}})(t0);};
+/* ---------- Paso 2: decorar ---------- */
+const GLAZE=[["Blanco nieve","#fffdf7"],["Rojo navideño","#d4163a"],["Verde pino","#1f6b42"],["Rosado pastel","#ffb3c7"],["Dorado brillante","#e8b24a"],["Chocolate","#5a2e12"],["Celeste hielo","#a8e0f5"],["Morado intenso","#7b2cbf"]];
+const SIZES=[1.6,3.4,6.5];
+const TOPS=[["❤️","emoji"],["💜","emoji"],["⭐","emoji"],["🍬","emoji"],["chispas","sprinkles"],["perlas","pearls"],["malvas","mallows"],["🌿","emoji"],["🎀","emoji"],["choco","chips"],["🌸","emoji"],["✨","glitter"]];
+const FACES=[["👀","eyes"],["sonrisa","smile"],["🎅","emoji"],["👑","emoji"],["😊","blush"]];
+const cookies=[[],[],[]];let cur=0,cat='glaze',tool={type:'glaze',v:GLAZE[1][1]},sizeI=1;
+const c2=$('c2'),x2=c2.getContext('2d');let box={x:0,y:0,s:1};
+function size2(){const r=c2.getBoundingClientRect();c2.width=r.width*DPR();c2.height=r.height*DPR();const s=Math.min(r.width,r.height)*.92;box={x:(r.width-s)/2,y:(r.height-s)/2,s};draw2()}
+function renderCookie(c,k,ops){drawCookieBase(c,k,1);c.save();c.clip(SHAPES[k]);for(const o of ops)drawOp(c,o);c.restore();}
+function drawOp(c,o){if(o.t=='g'){c.lineCap=c.lineJoin="round";
+    c.strokeStyle="rgba(0,0,0,.18)";c.lineWidth=o.w;c.beginPath();o.p.forEach(([x,y],i)=>i?c.lineTo(x+.5,y+.7):c.moveTo(x+.5,y+.7));if(o.p.length==1)c.lineTo(o.p[0][0]+.51,o.p[0][1]+.7);c.stroke();
+    c.strokeStyle=o.c;c.beginPath();o.p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(o.p.length==1)c.lineTo(o.p[0][0]+.01,o.p[0][1]);c.stroke();
+    c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=o.w*.3;c.beginPath();o.p.forEach(([x,y],i)=>i?c.lineTo(x-o.w*.15,y-o.w*.15):c.moveTo(x-o.w*.15,y-o.w*.15));c.stroke();
+    if(o.c=="#e8b24a"){const r=rng(o.p.length*13);c.fillStyle="#fff6c8";for(let i=0;i<o.p.length;i+=2){const[x,y]=o.p[i];c.beginPath();c.arc(x+(r()-.5)*o.w,y+(r()-.5)*o.w,.35,0,7);c.fill()}}return}
+  const r=rng(o.seed),{x,y}=o;c.save();
+  switch(o.k){
+    case'emoji':c.translate(x,y);c.rotate(o.rot);c.font=`${o.s}px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"`;c.textAlign="center";c.textBaseline="middle";c.fillText(o.e,0,0);break;
+    case'sprinkles':for(let i=0;i<10;i++){c.save();c.translate(x+(r()-.5)*14,y+(r()-.5)*14);c.rotate(r()*7);c.fillStyle=["#ff4d6d","#ffd56b","#7fe0b0","#a8e0f5","#fff","#c77dff"][i%6];c.fillRect(-1.6,-.5,3.2,1);c.restore()}break;
+    case'pearls':for(let i=0;i<5;i++){const px=x+(r()-.5)*12,py=y+(r()-.5)*12,g=c.createRadialGradient(px-.5,py-.5,.1,px,py,1.6);g.addColorStop(0,"#fff");g.addColorStop(1,"#9aa3ad");c.fillStyle=g;c.beginPath();c.arc(px,py,1.5,0,7);c.fill()}break;
+    case'mallows':for(let i=0;i<4;i++){c.save();c.translate(x+(r()-.5)*12,y+(r()-.5)*12);c.rotate(r()*7);c.fillStyle=["#fffaf0","#ffd1dc","#fffaf0","#d8f3ff"][i];c.shadowColor="rgba(0,0,0,.25)";c.shadowBlur=1;rr(c,-2.2,-1.6,4.4,3.2,1.2);c.fill();c.restore()}break;
+    case'chips':for(let i=0;i<6;i++){const px=x+(r()-.5)*12,py=y+(r()-.5)*12;c.fillStyle="#3a1a0c";c.beginPath();c.moveTo(px,py-1.8);c.quadraticCurveTo(px+1.8,py+1.2,px,py+1.3);c.quadraticCurveTo(px-1.8,py+1.2,px,py-1.8);c.fill()}break;
+    case'glitter':for(let i=0;i<14;i++){c.fillStyle=["#fff6c8","#ffd56b","#ffffff","#f7c6ff"][i%4];c.globalAlpha=.6+r()*.4;const px=x+(r()-.5)*18,py=y+(r()-.5)*18;i%3?(c.beginPath(),c.arc(px,py,.45,0,7),c.fill()):star(c,px,py,1.4)}break;
+    case'eyes':for(const d of[-4.5,4.5]){c.fillStyle="#1a0a06";c.beginPath();c.ellipse(x+d,y,2,2.6,0,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(x+d+.7,y-.9,.75,0,7);c.fill()}break;
+    case'smile':c.strokeStyle="#fffdf7";c.lineWidth=1.6;c.lineCap="round";c.beginPath();c.arc(x,y-3,5,.25*Math.PI,.75*Math.PI);c.stroke();break;
+    case'blush':c.fillStyle="rgba(255,120,150,.55)";for(const d of[-6,6]){c.beginPath();c.ellipse(x+d,y,2.4,1.5,0,0,7);c.fill()}break;}
+  c.restore();}
+function draw2(){const W=c2.width/DPR(),H=c2.height/DPR();x2.setTransform(DPR(),0,0,DPR(),0,0);x2.clearRect(0,0,W,H);
+  x2.save();x2.translate(box.x,box.y);x2.scale(box.s/100,box.s/100);renderCookie(x2,cur,cookies[cur]);x2.restore();}
+function toCookie(e){const r=c2.getBoundingClientRect();return[(e.clientX-r.left-box.x)/box.s*100,(e.clientY-r.top-box.y)/box.s*100]}
+let drawing=null;
+c2.addEventListener('pointerdown',e=>{e.preventDefault();c2.setPointerCapture(e.pointerId);const[x,y]=toCookie(e);
+  if(tool.type=='glaze'){drawing={t:'g',c:tool.v,w:SIZES[sizeI],p:[[x,y]]};cookies[cur].push(drawing)}
+  else{const base={emoji:9,eyes:0,smile:0}[tool.k]??0;cookies[cur].push({t:'s',k:tool.k,e:tool.e,x,y,s:tool.k=='emoji'?(tool.e=='🎅'||tool.e=='👑'?16:9+sizeI*2):0,rot:tool.k=='emoji'?(Math.random()-.5)*.6:0,seed:(Math.random()*1e6|0)+1});pop(e)}
+  draw2();updateDone()});
+c2.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.p.push(toCookie(ev));draw2()});
+['pointerup','pointercancel'].forEach(t=>c2.addEventListener(t,()=>{drawing=null}));
+function pop(e){if(navigator.vibrate)navigator.vibrate(8)}
+function renderTools(){const row=$('toolrow');row.innerHTML='';$('sizes').style.display=cat=='face'?'none':'flex';
+  const list=cat=='glaze'?GLAZE.map(([n,c])=>({type:'glaze',v:c,html:`<span class="sw" style="background:${c}"></span>`,n}))
+    :(cat=='top'?TOPS:FACES).map(([e,k])=>({type:'stamp',k,e,html:k=='emoji'?e:{sprinkles:'🌈<small>chispas</small>',pearls:'⚪<small>perlas</small>',mallows:'☁️<small>malvas</small>',chips:'🟤<small>choco</small>',glitter:'✨<small>brillo</small>',eyes:'👀<small>ojitos</small>',smile:'🙂<small>sonrisa</small>',blush:'😊<small>mejillas</small>'}[k]}));
+  list.forEach((t,i)=>{const b=document.createElement('button');b.className='tool';b.innerHTML=t.html;if(t.n)b.title=t.n;
+    if((t.type=='glaze'&&tool.v==t.v&&tool.type=='glaze')||(t.type=='stamp'&&tool.k==t.k&&tool.e==t.e))b.classList.add('on');
+    b.onclick=()=>{tool=t;row.querySelectorAll('.tool').forEach(x=>x.classList.remove('on'));b.classList.add('on')};row.appendChild(b)});
+  if(!row.querySelector('.on')){row.firstChild.click()}}
+document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x==b));renderTools()});
+document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{sizeI=+b.dataset.s;document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',x==b))});
+function selectCookie(i){cur=i;document.querySelectorAll('#tabs button').forEach((x,j)=>x.classList.toggle('on',j==i));draw2()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>selectCookie(+b.dataset.i));
+$('undo').onclick=()=>{cookies[cur].pop();draw2();updateDone()};
+$('clear').onclick=()=>{if(cookies[cur].length&&confirm('¿Limpiar esta galleta?')){cookies[cur].length=0;draw2();updateDone()}};
+$('next').onclick=()=>selectCookie((cur+1)%3);
+function updateDone(){const done=cookies.map(c=>c.length>0);document.querySelectorAll('#tabs button').forEach((b,i)=>b.classList.toggle('done',done[i]));
+  $('finish').classList.toggle('show',done.every(Boolean))}
+function goStep2(){$('s1').classList.remove('on');$('s2').classList.add('on');$('st1').className='ok';$('st2').className='on';size2();renderTools()}
+/* ---------- Final ---------- */
+$('finish').onclick=()=>{$('st2').className='ok';$('st3').className='on';const ft=$('finalTray');ft.innerHTML='';
+  for(let k=0;k<3;k++){const cv=document.createElement('canvas');ft.appendChild(cv);const s=cv.getBoundingClientRect().width||110;cv.width=cv.height=Math.round(Math.max(s,120)*DPR());}
+  $('win').classList.add('show');requestAnimationFrame(()=>{[...ft.children].forEach((cv,k)=>{const s=cv.getBoundingClientRect().width;cv.width=cv.height=Math.round(s*DPR());
+    const c=cv.getContext('2d');c.setTransform(DPR(),0,0,DPR(),0,0);c.translate(s*.04,s*.04);c.scale(s*.92/100,s*.92/100);renderCookie(c,k,cookies[k])})});
+  startConfetti();if(navigator.vibrate)navigator.vibrate([30,40,60]);};
+$('again').onclick=()=>{$('win').classList.remove('show');conf=false;parts=[];cookies.forEach(c=>c.length=0);bake=0;ovenT=0;steamT=0;shine=0;$('bake').disabled=false;$('oven-msg').textContent='';
+  $('s2').classList.remove('on');$('s1').classList.add('on');$('st1').className='on';$('st2').className='';$('st3').className='';selectCookie(0);updateDone();size1()};
+/* ---------- Nieve y confeti ---------- */
+const sn=$('snow'),sc=sn.getContext('2d'),fx=$('fx'),f=fx.getContext('2d');let FW,FH,parts=[],conf=false;
+const flakes=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,s:Math.random()*.05+.03,w:Math.random()*6}));
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y-s*.1,x-s*.55,y-s*.25,x-s*.55,y+s*.15);c.bezierCurveTo(x-s*.55,y+s*.5,x-s*.1,y+s*.65,x,y+s*.95);
+  c.bezierCurveTo(x+s*.1,y+s*.65,x+s*.55,y+s*.5,x+s*.55,y+s*.15);c.bezierCurveTo(x+s*.55,y-s*.25,x,y-s*.1,x,y+s*.3);c.fill()}
+const COL=["#ffd56b","#ff4d6d","#fff3c9","#ff8fab","#e8b24a"];
+function mk(top){return{x:Math.random()*FW,y:top?-Math.random()*FH:-20,vx:Math.random()*40-20,vy:Math.random()*90+70,k:Math.random()<.5?'h':'s',c:COL[Math.random()*5|0],s:Math.random()*8+7,r:Math.random()*6,vr:Math.random()*4-2}}
+function startConfetti(){conf=true;parts=[];for(let i=0;i<150;i++)parts.push(mk(true))}
+function resize(){const d=DPR();FW=innerWidth;FH=innerHeight;for(const c of[sn,fx]){c.width=FW*d;c.height=FH*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}size1();if($('s2').classList.contains('on'))size2()}
+addEventListener('resize',resize);resize();
+let last=performance.now();(function loop(n){const dt=Math.min(.033,(n-last)/1000),t=n/1000;last=n;
+  sc.clearRect(0,0,FW,FH);sc.fillStyle='rgba(255,255,255,.7)';flakes.forEach(s=>{s.y+=s.s*dt;if(s.y>1){s.y=0;s.x=Math.random()}sc.beginPath();sc.arc(s.x*FW+Math.sin(t+s.w)*8,s.y*FH,s.r,0,7);sc.fill()});
+  if($('s1').classList.contains('on'))draw1();
+  f.clearRect(0,0,FW,FH);if(conf)parts.forEach((p,i)=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.y>FH+20)parts[i]=mk(false);
+    f.save();f.translate(p.x,p.y);f.rotate(p.r);f.fillStyle=p.c;p.k=='h'?heart(f,0,-p.s/2,p.s):star(f,0,0,p.s/2);f.restore()});
+  requestAnimationFrame(loop)})(last);
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#win,.row'))e.preventDefault()},{passive:false});
+</script>
+</body>
+</html>
