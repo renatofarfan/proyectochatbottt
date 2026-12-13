@@ -19,16 +19,16 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(18px,5.4vw,26px);backgro
 @keyframes bump{50%{transform:scale(1.15)}}
 #stage{position:relative;flex:1;min-height:0}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#msg{position:absolute;left:50%;bottom:74px;transform:translate(-50%,10px);z-index:4;white-space:nowrap;pointer-events:none;opacity:0;transition:all .4s;
+#msg{position:absolute;left:50%;bottom:12px;transform:translate(-50%,10px);z-index:4;white-space:nowrap;pointer-events:none;opacity:0;transition:all .4s;
   font:800 14px Figtree;color:#4a1420;background:linear-gradient(#fffaf0,#fff0d4);border:2px solid #e8b24a;border-radius:16px;padding:8px 14px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 #msg.on{opacity:1;transform:translate(-50%,0)}
 #ctrl{position:absolute;right:8px;top:8px;z-index:4;display:flex;flex-direction:column;gap:6px}
 #ctrl button{height:36px;padding:0 10px;border-radius:12px;border:1.5px solid rgba(240,200,110,.7);background:rgba(42,8,18,.75);color:#ffe7a6;font:700 12px Figtree;backdrop-filter:blur(3px)}
 #ctrl button.on{background:#f0c86e;color:#3a0a14}
-#finish{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;width:min(90%,380px);height:54px;border:0;border-radius:28px;font:800 16px Figtree;color:#4a1420;
+#finish{width:100%;margin-bottom:7px;height:50px;border:0;border-radius:28px;font:800 16px Figtree;color:#4a1420;
   background:linear-gradient(135deg,#fff3c9,#f0c86e 40%,#c8902e);box-shadow:0 5px 0 #8a6114,0 0 22px rgba(255,213,107,.7);animation:pulse 1.6s infinite;display:none}
 #finish.show{display:block}
-#finish:active{transform:translate(-50%,3px)}
+#finish:active{transform:translateY(3px)}
 @keyframes pulse{50%{box-shadow:0 5px 0 #8a6114,0 0 36px rgba(255,213,107,1)}}
 #bar{position:relative;z-index:3;background:linear-gradient(#f6e6c8,#ead3a6);border-top:3px solid #d9a640;padding:6px 8px 8px;color:#4a1420}
 #tabs{display:flex;gap:4px;margin-bottom:6px}
@@ -70,9 +70,9 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(18px,5.4vw,26px);backgro
   <canvas id="c"></canvas>
   <div id="msg"></div>
   <div id="ctrl"><button id="undo">Deshacer ↩️</button><button id="lights">Modo Luces 💡</button><button id="reset">Reiniciar 🗑️</button></div>
-  <button id="finish">¡Encender la Navidad y ver sorpresa! 🎄✨</button>
 </div>
 <div id="bar">
+  <button id="finish">¡Encender la Navidad y ver sorpresa! 🎄✨</button>
   <div id="tabs"><button data-t="0" class="on">🔴<br>Esferas</button><button data-t="1">🎀<br>Navidad</button><button data-t="2">❤️<br>Amor</button><button data-t="3">💡<br>Luces</button><button data-t="4">⭐<br>Punta</button></div>
   <div id="items"></div>
   <div id="hint">Elige un adorno y toca el árbol 🎄</div>
