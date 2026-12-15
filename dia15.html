@@ -45,8 +45,8 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(18px,5.3vw,26px);backgro
 <canvas id="c"></canvas>
 <header>
   <h1>Día 15: Nuestra Constelación Secreta 🌌✨</h1>
-  <div class="sub">Desliza tu dedo uniendo las estrellas en orden (1 → 36) para descubrir nuestro símbolo</div>
-  <div id="prog">0 / 36 estrellas unidas</div>
+  <div class="sub">Desliza tu dedo uniendo las estrellas en orden (1 → 43) para descubrir nuestro símbolo</div>
+  <div id="prog">0 / 43 estrellas unidas</div>
 </header>
 <button id="reset">Reiniciar 🌌</button>
 <div id="banner">¡Descubriste nuestra señal en el cielo! 💫✨</div>
@@ -61,7 +61,8 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(18px,5.3vw,26px);backgro
 </div>
 <script>
 // Mano con 3 dedos arriba (índice, medio, anular), pulgar plegado al frente, meñique doblado. Caja 100 x 140.
-const PTS=[[200,375],[135,375],[103,336],[87,292],[123,256],[155,226],[169,202],[153,183],[119,200],[77,230],[39,186],[17,142],[8,118],[19,100],[39,104],[67,142],[95,176],[79,110],[69,52],[77,22],[101,12],[115,32],[135,100],[155,148],[159,90],[161,40],[175,16],[197,14],[205,40],[213,110],[225,162],[245,202],[257,246],[263,292],[269,332],[263,366]];
+const PTS=[[245,365],[150,367],[123,315],[100,270],[77,228],[48,175],[21,132],[11,112],[25,98],[45,108],[67,138],[88,164],[97,154],[111,150],[101,110],[81,66],[69,32],[83,15],[103,20],[123,65],[147,110],[171,153],[167,100],[167,46],[177,18],[197,12],[209,32],[213,90],[223,155],[237,204],[207,206],[177,190],[153,175],[131,176],[119,190],[129,208],[155,220],[189,236],[223,254],[253,270],[265,300],[271,332],[267,355]];
+const HELD=[[105,156],[115,170],[123,182]];const NAIL=[[143,192]][0];
 const N=PTS.length;
 // detalles que aparecen al completar: pulgar cruzando la palma y pliegue del meñique
 const $=id=>document.getElementById(id);
@@ -113,7 +114,13 @@ $('again').onclick=()=>{$('win').classList.remove('show');won=false;done=0;confe
 function spawnShoot(){const fromL=Math.random()<.5;shoot.push({x:fromL?-40:W+40,y:Math.random()*H*.5,vx:(fromL?1:-1)*(W*.9+200),vy:H*.35,life:1})}
 const COL=["#ffd56b","#fff8e0","#c9a7ff","#ff8fab","#e8b24a"];
 function mkC(top){return{x:Math.random()*W,y:top?-Math.random()*H:-20,vx:Math.random()*40-20,vy:Math.random()*90+60,k:Math.random()<.5?'h':'s',c:COL[Math.random()*5|0],s:Math.random()*8+6,r:Math.random()*6,vr:Math.random()*4-2}}
-function drawHand(k,pulse,t){for(let i=0;i<5;i++){const q=P(Math.floor(t*10+i*7)%N);ctx.save();ctx.globalAlpha=k;ctx.fillStyle="#fffbe8";star(ctx,q.x,q.y,box.s*5+3);ctx.restore()}}
+function drawHand(k,pulse,t){}
+function drawDetails(k){if(k<=0)return;const n=Q(NAIL);ctx.save();ctx.globalAlpha=k;ctx.lineCap="round";
+  ctx.strokeStyle="rgba(255,213,107,.3)";ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(n.x,n.y,9*box.s,12*box.s,-.35,0,7);ctx.stroke();
+  ctx.strokeStyle="#fff3c9";ctx.lineWidth=1.8;ctx.stroke();
+  const h=HELD.map(Q);ctx.strokeStyle="rgba(255,213,107,.3)";ctx.lineWidth=7;ctx.beginPath();h.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();
+  ctx.strokeStyle="#f0c86e";ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+function _unused(){for(let i=0;i<5;i++){const q=P(Math.floor(t*10+i*7)%N);ctx.save();ctx.globalAlpha=k;ctx.fillStyle="#fffbe8";star(ctx,q.x,q.y,box.s*5+3);ctx.restore()}}
 // --- dibujo
 function line(a,b,w,alpha,glow){ctx.save();ctx.lineCap="round";ctx.globalAlpha=alpha*Math.min(.35,glow/50);ctx.strokeStyle="#ffd56b";ctx.lineWidth=w+glow*.5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalAlpha=alpha;
   ctx.strokeStyle="#f0c86e";ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
@@ -135,6 +142,7 @@ function loop(n){const t=n/1000,dt=Math.min(.033,(n-last)/1000);last=n;ctx.setTr
   const pulse=won?(1+.3*Math.sin(t*3)):1;
   for(let i=1;i<done;i++)line(P(i-1),P(i),won?3.5:3,1,won?22*pulse:12);
   if(won){line(P(N-1),P(0),3.5,1,22*pulse);drawHand(wk,pulse,t)}
+  drawDetails(won?1:Math.max(0,Math.min(1,(done-35)/2)));
   // trazo en curso
   if(drag&&done>0){const a=P(done-1);ctx.save();ctx.setLineDash([6,6]);ctx.lineDashOffset=-t*30;line(a,drag,2.5,.85,10);ctx.restore();
     if(Math.random()<.6)dust.push({x:drag.x,y:drag.y,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,life:.7,r:Math.random()*1.6+.6,c:"#ffd56b",dr:1.4})}
@@ -144,9 +152,11 @@ function loop(n){const t=n/1000,dt=Math.min(.033,(n-last)/1000);last=n;ctx.setTr
   for(let i=0;i<N;i++){const q=P(i),lit=i<done||won,next=!won&&i==(done==N?0:done);const r=Math.max(5,box.s*3.4);
     if(next){const ph=(Math.sin(t*4)+1)/2;ctx.save();ctx.globalAlpha=.25+.35*ph;ctx.fillStyle="#ffd56b";ctx.beginPath();ctx.arc(q.x,q.y,r*2.2+ph*r*1.4,0,7);ctx.fill();
       ctx.globalAlpha=.9;ctx.strokeStyle="#fff8e0";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,r*1.8+ph*r,0,7);ctx.stroke();ctx.restore()}
-    ctx.save();ctx.globalAlpha=lit?(won?.35+.15*pulse:.3):.18;ctx.fillStyle=lit?"#ffd56b":"#b8b0ff";ctx.beginPath();ctx.arc(q.x,q.y,r*(won?2.4:1.9),0,7);ctx.fill();ctx.restore();
+    ctx.save();ctx.globalAlpha=lit?(won?.22+.1*pulse:.25):.18;ctx.fillStyle=lit?"#ffd56b":"#b8b0ff";ctx.beginPath();ctx.arc(q.x,q.y,r*(won?1.6:1.7),0,7);ctx.fill();ctx.restore();
     ctx.fillStyle=lit?"#ffd56b":"#eeeaff";star(ctx,q.x,q.y,lit?r*1.2:r);
-    if(!won){const dx=q.x-HC.x,dy=q.y-HC.y,dl=Math.hypot(dx,dy)||1,off=r*2.3,lx=q.x+dx/dl*off,ly=q.y+dy/dl*off;
+    if(!won){const a=P((i+N-1)%N),c=P((i+1)%N);let nx=c.y-a.y,ny=-(c.x-a.x);const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;
+      if(i>=30&&i<=39){if(ny>0){nx=-nx;ny=-ny}if(i>=35){nx=-nx;ny=-ny}}else if((q.x+nx-HC.x)**2+(q.y+ny-HC.y)**2<(q.x-HC.x)**2+(q.y-HC.y)**2){nx=-nx;ny=-ny}
+      const off=r*2.3,lx=q.x+nx*off,ly=q.y+ny*off;
       ctx.font=`800 ${Math.max(9,r*1.6)}px Figtree`;ctx.textAlign="center";ctx.textBaseline="middle";
       ctx.fillStyle="rgba(5,7,26,.75)";ctx.beginPath();ctx.arc(lx,ly,Math.max(7,r*1.35),0,7);ctx.fill();ctx.fillStyle=lit?"#ffd56b":"#fff";ctx.fillText(i+1,lx,ly+.5)}}
   // polvo de estrellas
