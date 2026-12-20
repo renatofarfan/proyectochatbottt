@@ -45,7 +45,7 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(18px,5.4vw,26px);backgro
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 .mbox h3{font:700 27px "Dancing Script",cursive;color:#b0521c}
 textarea{width:100%;margin-top:10px;height:104px;resize:none;border-radius:12px;border:1.5px solid #e0b860;background:#fffdf8;padding:11px 12px;color:#3a1a10;
-  font:16px/1.4 Lora,serif;outline:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+  font:16px/1.4 Lora,serif;font-size:16px;outline:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
 textarea:focus{border-color:#f2b233;box-shadow:0 0 0 3px rgba(242,178,51,.25)}
 .cnt{text-align:right;font:700 11.5px Figtree;color:#a8823a;margin-top:3px}
 .mrow{display:flex;gap:10px;justify-content:center;margin-top:12px}
@@ -206,6 +206,10 @@ function bubble(l){bell(1568,0,.08);const b=document.createElement('div');b.clas
   const bw=Math.min(230,W-20);b.style.left=clamp(l.x,bw/2+10,W-bw/2-10)+'px';b.style.top=Math.max(90,l.y-LS*l.s*.9-8)+'px';setTimeout(()=>b.remove(),3900)}
 function openModal(l){editing=l;$('mt').textContent=`Escribe tu deseo #${lanterns.filter(x=>x.state!='off').length+1} ✨`;$('ta').value='';$('tc').textContent='0 / 120';$('modal').classList.add('show');
   setTimeout(()=>$('ta').focus(),80)}
+function fixZoom(){const ds=[document];try{if(parent!==window)ds.push(parent.document)}catch(e){}
+  for(const d of ds){const m=d.querySelector('meta[name=viewport]');if(!m)continue;const c=m.content.replace(/,\s*maximum-scale=[^,]*/g,'');m.content=c+', maximum-scale=1.0';
+    setTimeout(()=>{m.content=c+', maximum-scale=1'},120)}window.scrollTo(0,0);document.documentElement.scrollTop=0}
+$('ta').addEventListener('blur',()=>setTimeout(fixZoom,60));
 $('ta').addEventListener('input',()=>{$('tc').textContent=$('ta').value.length+' / 120'});
 $('cancel').onclick=()=>{$('ta').blur();$('modal').classList.remove('show');editing=null};
 $('light').onclick=()=>{const t=$('ta').value.trim();if(!t){const m=$('mbox');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');$('ta').focus();return}
